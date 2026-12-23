@@ -3,165 +3,244 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2A0F12">
-<title>JR Studio - Painel Financeiro</title>
+<meta name="theme-color" content="#4E191E">
+<title>JR Esmalteria · Painel Financeiro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-:root{--wine:#4E191E;--wine2:#8A3A42;--gold:#B89758;--goldL:#E3D3AE;--sage:#4D7C6F;--terra:#C85A32;--bg:#F8F4F1;--line:#EDE4DE;--ink:#2B2024;--mute:#857A76;--side:#2A0F12}
+:root{
+  --wine:#4E191E;--wine2:#7D2E36;--wine3:#A6565E;--wineL:#EBD8DA;
+  --gold:#B89758;--gold2:#D4B475;--goldL:#EFE3C8;
+  --dark:#231114;--dark2:#32181C;
+  --sage:#4D7C6F;--sageBg:#E6F1ED;
+  --terra:#C85A32;--terraBg:#FCEAE3;
+  --amber:#C08A1E;--amberBg:#FBF2DE;
+  --bg:#F6F3F1;--card:#FFFFFF;--line:#ECE5E0;--ink:#1D1517;--mute:#7E726E;
+}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 b{font-weight:600}
-.side{position:fixed;inset:0 auto 0 0;width:252px;background:linear-gradient(180deg,#43171C 0%,#2A0F12 100%);color:#EBDDD6;display:flex;flex-direction:column;padding:22px 14px;z-index:20}
-.brand{display:flex;gap:12px;align-items:center;padding:0 8px 20px;border-bottom:1px solid rgba(184,151,88,.25);margin-bottom:14px}
-.logo{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:'Playfair Display',serif;font-size:17px;font-weight:600;flex:none}
-.brand b{font-family:'Playfair Display',serif;font-size:18px;color:#fff;display:block}
-.brand small{font-size:11px;color:#B9A39B;letter-spacing:.06em}
-.navlbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9C857D;padding:4px 10px 8px}
-.nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;color:#D9C8C1;text-decoration:none;margin-bottom:3px;transition:background .15s}
-.nav a:hover{background:rgba(255,255,255,.05)}
-.nav a.on{background:linear-gradient(90deg,rgba(184,151,88,.24),rgba(184,151,88,.05));color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
-.nav svg{flex:none;width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.nav a.on svg{stroke:var(--gold)}
-.nav .t{font-size:14px;font-weight:500;display:block}
-.nav .s{font-size:11px;color:#A8928A;display:block;margin-top:1px}
-.sidefoot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(184,151,88,.2)}
-.btn-load{width:100%;display:flex;gap:8px;align-items:center;justify-content:center;background:var(--gold);color:#2A0F12;border:0;border-radius:12px;padding:11px;font:600 13px Inter,sans-serif;cursor:pointer}
-.btn-load svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
-.src{font-size:11px;color:#A8928A;margin-top:10px;line-height:1.45}
-.main{margin-left:252px;padding:26px 30px 40px}
-.wrap{max-width:1440px;margin:0 auto}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.top h1{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;margin:0;color:var(--wine)}
-.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.period{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 2px 10px -6px rgba(78,25,30,.2)}
-.period button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;cursor:pointer;color:var(--wine);font-size:18px;line-height:1}
+
+/* Topbar Sticky (Estilo Raxon) */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,243,241,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1340px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--wine);color:var(--gold2);display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:700;font-size:16px;box-shadow:0 4px 12px -4px rgba(78,25,30,.5)}
+.brand-txt b{font-family:'Playfair Display',serif;font-size:17px;color:var(--wine);display:block;line-height:1.1}
+.brand-txt small{font-size:11px;color:var(--mute);display:block}
+
+.pills{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 2px 8px -6px rgba(29,21,23,.15)}
+.pills a{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--mute);text-decoration:none;transition:all .16s;white-space:nowrap}
+.pills a:hover{color:var(--wine)}
+.pills a.on{background:var(--dark);color:#fff;font-weight:600}
+
+.actions{display:flex;align-items:center;gap:8px}
+.period{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 4px}
+.period button{width:30px;height:30px;border-radius:50%;border:0;background:transparent;cursor:pointer;color:var(--wine);font-size:17px;line-height:1;display:grid;place-items:center}
 .period button:hover{background:#F4ECE8}
-.period select{border:0;background:transparent;font:600 14px Inter,sans-serif;color:var(--wine);padding:6px 4px;cursor:pointer;outline:none}
-.grid{display:grid;gap:16px;margin-bottom:16px}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.span2{grid-column:span 2}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(78,25,30,.03),0 8px 24px -16px rgba(78,25,30,.14);min-width:0}
-.card h3{margin:0;font-size:15px;font-weight:600}
-.card .cs{font-size:12.5px;color:var(--mute);margin:3px 0 12px;line-height:1.45}
-.kt{font-size:12.5px;color:var(--mute);font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.kv{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:8px 0 8px;color:var(--ink);line-height:1.1}
-.kv.sm{font-size:23px}
-.ks{font-size:12.5px;color:var(--mute);margin-top:9px;line-height:1.5}
-.kpi.hero{background:radial-gradient(130% 150% at 100% 0%,#7E3039 0%,#4E191E 52%,#38111A 100%);border:0;color:#fff}
-.kpi.hero .kt,.kpi.hero .ks{color:#E6D2CB}.kpi.hero .kv{color:#fff}.kpi.hero .ks b{color:#fff}
+.period select{border:0;background:transparent;font:600 13px 'Plus Jakarta Sans',sans-serif;color:var(--ink);padding:4px 4px;cursor:pointer;outline:none}
+.btn-sync{display:inline-flex;align-items:center;gap:7px;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:9px 15px;font:600 12.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:transform .12s,background .15s}
+.btn-sync:hover{background:var(--wine2)}
+.btn-sync:active{transform:scale(.98)}
+.btn-sync svg{width:15px;height:15px;stroke:var(--gold2);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.btn-sync.loading svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Container & Sections */
+.wrap{max-width:1340px;margin:0 auto;padding:22px 24px 64px}
+.hero-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.hero-head h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.hero-head p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.src-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.src-badge i{width:7px;height:7px;border-radius:50%;background:var(--sage);display:inline-block}
+.src-badge.demo i{background:var(--gold)}
+
+.sec{scroll-margin-top:86px;margin-top:26px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.sec-h span{font-size:12.5px;color:var(--mute)}
+
+/* Insight banner */
+.insight{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:18px;padding:14px 18px;margin-bottom:18px;box-shadow:0 2px 12px -10px rgba(78,25,30,.2)}
+.insight-ic{width:36px;height:36px;border-radius:11px;background:var(--wine);color:var(--gold2);display:grid;place-items:center;flex:none}
+.insight-ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9}
+.insight p{margin:0;font-size:14px;line-height:1.55;flex:1}
+
+/* Bento Grids */
+.bento-top{display:grid;grid-template-columns:1.05fr 1.45fr;gap:16px}
+.bento-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g6040{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.g5545{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:0 1px 2px rgba(29,21,23,.02),0 10px 28px -20px rgba(78,25,30,.18);min-width:0}
+.card.wine{background:linear-gradient(135deg,#5E1F25 0%,#4E191E 55%,#351015 100%);border:0;color:#fff;position:relative;overflow:hidden}
+.card.wine::after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(184,151,88,.32),transparent 70%);pointer-events:none}
+.card.dark{background:linear-gradient(160deg,#2C1418 0%,#1C0C0F 100%);border:0;color:#fff}
+
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.ch h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.csub{font-size:12.5px;color:var(--mute);margin:0 0 14px;line-height:1.45}
+.card.wine .csub,.card.dark .csub{color:rgba(255,255,255,.65)}
+
+/* KPI Typography (Estilo Velo + Raxon) */
+.k-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute)}
+.k-ic{width:28px;height:28px;border-radius:9px;background:#F6F1EE;color:var(--wine);display:grid;place-items:center;flex:none}
+.k-ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card.wine .k-label{color:rgba(255,255,255,.78)}
+.card.wine .k-ic{background:rgba(255,255,255,.12);color:var(--gold2)}
+
+.k-num{font-size:36px;font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:14px 0 8px;color:var(--ink)}
+.k-num.md{font-size:27px;margin:10px 0 6px}
+.k-num .dec{font-weight:500;opacity:.42;font-size:.72em}
+.card.wine .k-num{color:#fff}
+
+.k-foot{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.5}
+.card.wine .k-foot{color:rgba(255,255,255,.76)}
+.card.wine .k-foot b{color:#fff}
+
 .dl{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
-.dl.pos{background:#E4EEEA;color:var(--sage)}.dl.neg{background:#F7E3DA;color:var(--terra)}.dl.mute{background:#F2ECE8;color:var(--mute);font-weight:500}
-.hero .dl.pos{background:rgba(207,230,222,.16);color:#CFE6DE}.hero .dl.neg{background:rgba(255,200,180,.16);color:#FFD2BF}.hero .dl.mute{background:rgba(255,255,255,.1);color:#E6D2CB}
-.prog{height:8px;border-radius:99px;background:#F1E9E4;overflow:hidden;margin-top:10px}.prog span{display:block;height:100%;border-radius:99px}
-.hero .prog{background:rgba(255,255,255,.15)}
-.split{display:flex;height:9px;border-radius:99px;overflow:hidden;margin-top:12px;gap:2px}
-.split span{display:block;height:100%}
-.splitlg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;margin-top:9px}
-.splitlg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.insight{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(100deg,#FFFFFF 0%,#FBF3EC 100%);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:16px 18px;margin-bottom:14px}
-.insight p{margin:3px 0 0;font-size:15px;line-height:1.6}
-.insight .grow{flex:1;min-width:0}
-.il{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:700}
-.ii{width:38px;height:38px;border-radius:11px;background:var(--wine);display:grid;place-items:center;flex:none}
-.ii svg{stroke:var(--gold);fill:none;width:18px;height:18px;stroke-width:1.8}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.guide{margin:0 0 16px;font-size:13px;color:var(--mute)}
-.guide summary{cursor:pointer;font-weight:500;color:var(--wine2);list-style:none;display:inline-flex;gap:6px;align-items:center}
-.guide summary::-webkit-details-marker{display:none}
-.guide summary:before{content:'?';display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--wine2);color:#fff;font-size:11px;font-weight:700}
-.guide ul{margin:8px 0 0;padding:12px 16px 12px 32px;background:#fff;border:1px dashed #E2D6CF;border-radius:12px;line-height:1.6}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-bottom:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.legend i.ln{height:3px;width:16px;border-radius:2px;vertical-align:3px}
+.dl.pos{background:var(--sageBg);color:var(--sage)}
+.dl.neg{background:var(--terraBg);color:var(--terra)}
+.dl.mute{background:#F3EEEB;color:var(--mute);font-weight:500}
+.card.wine .dl.pos{background:rgba(185,224,210,.16);color:#C4E8DB}
+.card.wine .dl.neg{background:rgba(255,190,165,.18);color:#FFD1BE}
+.card.wine .dl.mute{background:rgba(255,255,255,.12);color:rgba(255,255,255,.78)}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+/* Segmented Bar (Raxon Net Profit style) */
+.segbar{display:flex;height:7px;border-radius:99px;overflow:hidden;gap:3px;margin-top:14px}
+.segbar span{display:block;height:100%;border-radius:99px}
+.segleg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11.5px;color:var(--mute)}
+.segleg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+
+/* Progress & Dark Goals (Raxon My Savings Goals style) */
+.goal-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);margin-top:10px}
+.goal-row:first-of-type{margin-top:4px}
+.goal-t{font-size:13.5px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px}
+.goal-pct{font-size:12.5px;font-weight:700;color:var(--gold2)}
+.goal-bar{grid-column:1/-1;height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:4px 0}
+.goal-bar span{display:block;height:100%;border-radius:99px}
+.goal-sub{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.6)}
+
+.prog{height:7px;border-radius:99px;background:#F1EAE6;overflow:hidden;margin-top:10px}
+.prog span{display:block;height:100%;border-radius:99px}
+
+/* Mini week strip */
+.wk-card{background:#FAF7F5;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.wk-card.now{background:#fff;border-color:var(--gold);box-shadow:0 4px 14px -8px rgba(184,151,88,.45)}
+.wk-t{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.wk-t b{color:var(--ink);font-size:13px}
+.wk-v{font-size:18px;font-weight:700;margin:6px 0 2px;letter-spacing:-.02em}
+.wk-s{font-size:11.5px;color:var(--mute)}
+
+/* Charts */
 .chart{width:100%;min-height:40px}
 .chart svg{display:block;overflow:visible}
-svg text{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
-.ax{font-size:11px;fill:#8F8480}
-.band{fill:transparent;cursor:pointer}.band:hover{fill:rgba(78,25,30,.045)}
-#tip{position:fixed;pointer-events:none;background:#2A0F12;color:#EFE3DE;font-size:12px;padding:9px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;z-index:60;max-width:270px;line-height:1.55;left:0;top:0}
-#tip>b{color:var(--gold);display:block;margin-bottom:2px}
-.tbl{width:100%;border-collapse:collapse;font-size:13px}
-.tbl th{text-align:left;font-weight:600;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--line);background:#FCF9F7;position:sticky;top:0;z-index:1;white-space:nowrap}
-.tbl td{padding:10px 12px;border-bottom:1px solid #F4EEEA;white-space:nowrap}
+svg text{font-family:'Plus Jakarta Sans',sans-serif;font-variant-numeric:tabular-nums}
+.ax{font-size:11px;fill:#8F837E}
+.band{fill:transparent;cursor:pointer}.band:hover{fill:rgba(78,25,30,.04)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{height:3px;width:15px;border-radius:2px;vertical-align:3px}
+
+/* Split team card */
+.team-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.team-mini{background:#FAF7F5;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.team-mini .lbl{font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+.team-mini .val{font-size:21px;font-weight:700;margin:5px 0 4px;letter-spacing:-.02em}
+.team-mini .sub{font-size:11.5px;color:var(--mute);line-height:1.45}
+
+/* Filter chips & List */
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchips button{border:1px solid var(--line);background:#FAF7F5;color:var(--mute);border-radius:999px;padding:5px 12px;font:500 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.fchips button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+.tx-list .tx{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #F3ECE8}
+.tx-list .tx:last-child{border-bottom:0}
+.tx-dt{width:42px;height:42px;border-radius:12px;background:#F6EFEA;color:var(--wine);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.tx-dt b{font-size:14px;line-height:1}.tx-dt small{font-size:10px;text-transform:uppercase;margin-top:2px}
+.tx-mid{flex:1;min-width:0}
+.tx-mid b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-mid span{font-size:12px;color:var(--mute)}
+.tx-r{text-align:right;flex:none}
+.tx-r b{display:block;font-size:13.5px;margin-bottom:3px}
+
+/* Collapsible audit table */
+details.audit{margin-top:16px}
+details.audit summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--wine);background:#fff;border:1px solid var(--line);padding:9px 16px;border-radius:999px}
+details.audit summary::-webkit-details-marker{display:none}
+.scroll{overflow:auto;max-height:420px;border-radius:16px;border:1px solid var(--line);background:#fff;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font-weight:600;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid var(--line);background:#FAF7F5;position:sticky;top:0;white-space:nowrap}
+.tbl td{padding:9px 12px;border-bottom:1px solid #F4EEEA;white-space:nowrap}
 .tbl .r{text-align:right}
-.tbl tr:hover td{background:#FDFAF8}
-.scroll{overflow:auto;max-height:540px;border-radius:12px;border:1px solid var(--line)}
-.list .it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F4EEEA}
-.list .it:last-child{border-bottom:0}
-.date{width:44px;height:44px;border-radius:12px;background:#F6EEE9;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--wine);flex:none}
-.date b{font-size:15px;line-height:1}.date small{font-size:10px;text-transform:uppercase;margin-top:2px}
-.it .grow{flex:1;min-width:0}.it .nm{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .ct{font-size:12px;color:var(--mute)}
-.it .rt{text-align:right}.it .vl{font-size:13.5px;font-weight:600;margin-bottom:3px}
-.donut{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.dlg{flex:1;min-width:170px}
-.dlrow{display:grid;grid-template-columns:12px 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #F4EEEA;font-size:13px}
-.dlrow i{width:10px;height:10px;border-radius:3px;display:block}.dlrow em{font-style:normal;color:var(--mute)}
+
+/* Tooltip */
+#tip{position:fixed;pointer-events:none;background:var(--dark);color:#F3E8E2;font-size:12px;padding:9px 12px;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.28);opacity:0;transition:opacity .12s;z-index:80;max-width:260px;line-height:1.5;left:0;top:0}
+#tip>b{color:var(--gold2);display:block;margin-bottom:2px}
+
 .empty{padding:26px 8px;text-align:center;color:var(--mute);font-size:13px}
-.toggle{display:inline-flex;background:#F1E9E4;border-radius:999px;padding:3px;margin-bottom:12px}
-.toggle button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font:500 12.5px Inter,sans-serif;color:var(--mute);cursor:pointer}
-.toggle button.on{background:#fff;color:var(--wine);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.wkh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.wkh b{font-size:14px}
-.mbar{display:none}
-.bnav{display:none}
-.foot{text-align:center;color:#A89C97;font-size:11.5px;margin-top:22px}
-@media(max-width:1200px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){
-  .side{display:none}
-  .main{margin-left:0;padding:0 14px 100px}
-  .g3,.g2{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto}
-  .mbar{display:flex;align-items:center;gap:10px;background:#2A0F12;margin:0 -14px 16px;padding:12px 14px calc(12px);border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:25}
-  .mbar .logo{width:34px;height:34px;font-size:14px}
-  .mbar b{font-family:'Playfair Display',serif;color:#fff;font-size:16px;flex:1}
-  .mbar button{background:var(--gold);border:0;border-radius:10px;padding:8px 10px;font:600 12px Inter,sans-serif;color:#2A0F12;display:flex;gap:6px;align-items:center}
-  .mbar svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
-  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#2A0F12;overflow-x:auto;padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:2px;z-index:30;border-top:1px solid rgba(184,151,88,.35)}
-  .bnav a{flex:1 0 62px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#C9B5AD;text-decoration:none;padding:6px 2px;border-radius:10px}
-  .bnav a.on{color:var(--gold);background:rgba(184,151,88,.13)}
-  .bnav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .top h1{font-size:25px}.kv{font-size:26px}
-  .card{padding:16px}
-  .insight{display:grid;grid-template-columns:34px 1fr;gap:10px 12px;align-items:center;padding:14px}
-  .insight .ii{width:34px;height:34px;border-radius:9px}
-  .insight .grow{display:contents}
-  .insight .il{grid-column:2;grid-row:1;align-self:start}
-  .insight .pill{grid-column:2;grid-row:1;justify-self:start;align-self:end;margin-top:16px;font-size:11px;padding:3px 8px}
-  .insight p{grid-column:1 / -1;grid-row:2;font-size:14px;line-height:1.55;margin-top:4px}
+.foot{text-align:center;color:#9E928D;font-size:11.5px;margin-top:34px}
+
+/* Responsive (Mobile-First Polish) */
+@media(max-width:1080px){
+  .bento-top,.g6040,.g5545,.g2{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:560px){.g4{grid-template-columns:minmax(0,1fr)}.top{align-items:stretch}.period{justify-content:space-between}}
+@media(max-width:760px){
+  .topbar-in{padding:10px 14px;gap:10px}
+  .pills{order:3;width:100%;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .brand-txt small{display:none}
+  .btn-sync span{display:none}
+  .btn-sync{padding:9px 11px}
+  .wrap{padding:16px 14px 48px}
+  .hero-head h1{font-size:23px}
+  .bento-r,.g4,.team-box{grid-template-columns:minmax(0,1fr)}
+  .card{padding:16px 16px;border-radius:18px}
+  .k-num{font-size:30px}.k-num.md{font-size:24px}
+  .insight{flex-direction:column;align-items:flex-start;gap:10px}
+}
 </style>
 </head>
 <body>
 
-<aside class="side">
-  <div class="brand"><div class="logo">JR</div><div><b>JR Studio</b><small>PAINEL FINANCEIRO</small></div></div>
-  <div class="navlbl">Navegação</div>
-  <nav class="nav" id="sideNav"></nav>
-  <div class="sidefoot">
-    <div class="src" id="srcSide"></div>
-  </div>
-</aside>
-
-<main class="main">
-  <div class="mbar"><div class="logo">JR</div><b>JR Studio</b></div>
-  <div class="wrap">
-    <div class="top">
-      <div><h1 id="ttl"></h1><p id="sub"></p></div>
-      <div class="period"><button onclick="shiftMes(-1)" aria-label="Mês anterior">‹</button><select id="selMes" onchange="ST.mes=this.value;render()"></select><button onclick="shiftMes(1)" aria-label="Próximo mês">›</button></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#resumo">
+      <div class="logo">JR</div>
+      <div class="brand-txt"><b>JR Esmalteria</b><small>Painel Financeiro</small></div>
+    </a>
+    <nav class="pills" id="navPills">
+      <a href="#resumo" class="on">Resumo</a>
+      <a href="#fluxo">Mês & Semanas</a>
+      <a href="#equipe">Equipe & Reservas</a>
+      <a href="#despesas">Despesas</a>
+      <a href="#contas">Contas</a>
+    </nav>
+    <div class="actions">
+      <div class="period">
+        <button onclick="shiftMes(-1)" aria-label="Mês anterior">‹</button>
+        <select id="selMes" onchange="ST.mes=this.value;render()"></select>
+        <button onclick="shiftMes(1)" aria-label="Próximo mês">›</button>
+      </div>
+      <button class="btn-sync" id="btnSync" onclick="carregarPlanilhaOnline()" title="Atualizar dados do Google Planilhas">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span>Atualizar</span>
+      </button>
     </div>
-    <div id="view"></div>
-    <div class="foot" id="foot"></div>
   </div>
-</main>
+</header>
 
-<nav class="bnav" id="botNav"></nav>
+<main class="wrap" id="app"></main>
 <div id="tip"></div>
-<input type="file" id="file" accept=".xlsx,.xls" hidden>
 
-<!-- ===================== LÓGICA DE DADOS (espelha a planilha) ===================== -->
+<!-- ===================== MOTOR DE DADOS (compatível com a planilha) ===================== -->
 <script id="logic">
 const pad=n=>String(n).padStart(2,'0');
 const dim=(y,m)=>new Date(y,m,0).getDate();
@@ -170,12 +249,10 @@ const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agos
 const MES_AB=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const mesNome=k=>{const[y,m]=k.split('-');return MESES[+m-1]+'/'+y;};
 const mesCurto=k=>{const[y,m]=k.split('-');return MES_AB[+m-1]+'/'+y.slice(2);};
-const nextMes=(k,n)=>{let[y,m]=k.split('-').map(Number);m+=n;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return y+'-'+pad(m);};
 const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
 
 const FIXOS=[[10,'Pró-labore','Pró-labore Janaine (1/3)','Fixo',null],[10,'Contabilidade','MF7 Contabilidade','Fixo',280],[15,'Repasse Profissional','Repasse Lohana (1ª Quinzena)','Variável',null],[15,'Utilidades','Enel - Energia Studio','Fixo',75.9],[20,'Pró-labore','Pró-labore Janaine (2/3)','Fixo',null],[25,'Utilidades','Mega IP - Internet Studio','Fixo',99.99],[26,'Ocupação','Chato Imóveis - Aluguel Studio','Fixo',958],[30,'Pró-labore','Pró-labore Janaine (3/3 ou Integral)','Fixo',null],[30,'Repasse Profissional','Repasse Lohana (2ª Quinzena)','Variável',null]];
 
-/* Base de demonstração: jul/2026 a fev/2027 (fictícia, para visualizar comparativos) */
 function demo(){
   const D={params:{com:.4,res:.1,inv:.05,pl:3000,modo:'Fim do Mes',saldo:2500,resIni:0},real:[],agenda:[],metas:[],desp:[],vars:[]};
   const season={7:.92,8:.95,9:1,10:1.03,11:1.08,12:1.22,1:.9,2:.95};
@@ -188,13 +265,13 @@ function demo(){
       const J=Math.round(2450*f/10)*10,L=Math.round(1620*f/10)*10;
       D.metas.push({y,m,d,meta:Math.round(4200*season[m]/100)*100,tf:1150,tv:450});
       if(st<CUR){D.real.push({y,m,d,G:J+L,J,L});D.agenda.push({y,m,d,G:Math.round((J+L)*1.06),J:Math.round(J*1.05),L:Math.round(L*1.08)});}
-      else if(st===CUR){const a=[1,.9,.8,.7][w];D.agenda.push({y,m,d,G:Math.round(J*a)+Math.round(L*a),J:Math.round(J*a),L:Math.round(L*a)});
-        if(w===0){const rj=Math.round(J*.6),rl=Math.round(L*.55);D.real.push({y,m,d,G:rj+rl,J:rj,L:rl});}}
+      else if(st===CUR){const a=[1,.95,.88,.78][w];D.agenda.push({y,m,d,G:Math.round(J*a)+Math.round(L*a),J:Math.round(J*a),L:Math.round(L*a)});
+        if(w<2){const p=w===0?1:.85;const rj=Math.round(J*a*p),rl=Math.round(L*a*p);D.real.push({y,m,d,G:rj+rl,J:rj,L:rl});}}
       else{const a=(m===1?[.6,.5,.4,.3]:[.3,.22,.15,.1])[w];D.agenda.push({y,m,d,G:Math.round(J*a)+Math.round(L*a),J:Math.round(J*a),L:Math.round(L*a)});}
     });
     const paid=st<CUR;
     FIXOS.forEach(r=>{const rep=r[1]==='Repasse Profissional';
-      D.desp.push({y,m,d:Math.min(r[0],last),cat:r[1],forn:r[2],tipo:r[3],status:paid?'Pago':(rep?'Projetado':'A Pagar'),prev:/Enel/.test(r[2])?Math.round((72+((k*7)%20))*100)/100:r[4],real:0});});
+      D.desp.push({y,m,d:Math.min(r[0],last),cat:r[1],forn:r[2],tipo:r[3],status:paid?'Pago':(st===CUR&&r[0]<=15&&!rep?'Pago':(rep?'Projetado':'A Pagar')),prev:/Enel/.test(r[2])?Math.round((72+((k*7)%20))*100)/100:r[4],real:0});});
     if(st<CUR){
       D.vars.push({y,m,d:20,cat:'Insumos/Estoque',desc:'Compras do Studio (mercadoria)',valor:1080+k*35,status:'Pago'});
       D.vars.push({y,m,d:25,cat:'Cartão de Crédito',desc:'Fatura do cartão do Studio',valor:260+((k*90)%320),status:'Pago'});
@@ -202,8 +279,8 @@ function demo(){
       if(m===10)D.vars.push({y,m,d:12,cat:'Equipamentos/Manutenção',desc:'Câmera de segurança',valor:450,status:'Pago'});
       if(m===11)D.vars.push({y,m,d:5,cat:'Marketing',desc:'Impulsionamento Instagram',valor:200,status:'Pago'});
     }else if(st===CUR){
-      D.vars.push({y,m,d:3,cat:'Insumos/Estoque',desc:'Reposição de esmaltes',valor:180,status:'Pago'});
-      D.vars.push({y,m,d:15,cat:'Marketing',desc:'Ensaio fotográfico de fim de ano',valor:350,status:'A Pagar'});
+      D.vars.push({y,m,d:4,cat:'Insumos/Estoque',desc:'Reposição de esmaltes',valor:180,status:'Pago'});
+      D.vars.push({y,m,d:15,cat:'Marketing',desc:'Ensaio fotográfico de fim de ano',valor:350,status:'Pago'});
       D.vars.push({y,m,d:20,cat:'Insumos/Estoque',desc:'Compras do Studio (mercadoria)',valor:1250,status:'A Pagar'});
       D.vars.push({y,m,d:28,cat:'Consumos Studio',desc:'Café, refrigerante e limpeza',valor:150,status:'A Pagar'});
     }
@@ -211,7 +288,6 @@ function demo(){
   return D;
 }
 
-/* Motor de cálculo: mesmas regras de fAgenda_Mensal, fDespesas e vw_BI_Consolidado */
 function build(D){
   const P=D.params,W=new Map();
   const wk=(y,m,d)=>{const mes=y+'-'+pad(m),s=semIdx(d),k=mes+'|'+s;
@@ -239,7 +315,7 @@ function build(D){
     const efet=(o.real||0)>0?o.real:prev,w=wk(o.y,o.m,o.d);
     if(o.cat!=='Repasse Profissional'){if(o.tipo==='Fixo')w.fix+=efet;else w.vari+=efet;}
     if(o.status==='Pago')w.pagos+=real;
-    items.push({mes,y:o.y,m:o.m,d:o.d,iso:mes+'-'+pad(o.d),s:w.s,cat:o.cat,forn:o.forn,tipo:o.tipo,status:o.status,prev,real,efet,origem:'Contas do mês'});
+    items.push({mes,y:o.y,m:o.m,d:o.d,iso:mes+'-'+pad(o.d),s:w.s,cat:o.cat,forn:o.forn,tipo:o.tipo,status:o.status,prev,real,efet,origem:'Fixa / Mês'});
   });
   D.vars.forEach(o=>{
     const mes=o.y+'-'+pad(o.m),v=o.valor||0,w=wk(o.y,o.m,o.d);w.vari+=v;
@@ -259,9 +335,8 @@ function build(D){
   return {P,weeks,months,items};
 }
 
-/* Leitura do .xlsx gerado por gerar_planilha.py */
 function readBook(wb){
-  ['fRealizado_Semanal','fAgenda_Mensal','fDespesas'].forEach(n=>{if(!wb.Sheets[n])throw new Error('Aba "'+n+'" não encontrada no arquivo.');});
+  ['fRealizado_Semanal','fAgenda_Mensal','fDespesas'].forEach(n=>{if(!wb.Sheets[n])throw new Error('Aba "'+n+'" não encontrada.');});
   const rows=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:null,raw:true}):[];
   const g=(r,...ks)=>{for(const k of ks)if(r[k]!=null&&r[k]!=='')return r[k];return null;};
   const num=v=>{if(typeof v==='number')return v;if(typeof v==='string'){const s=v.replace(/[R$\s]/g,'').replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isNaN(n)?0:n;}return 0;};
@@ -287,388 +362,466 @@ function readBook(wb){
 if(typeof module!=='undefined')module.exports={demo,build};
 </script>
 
-<!-- ===================== INTERFACE ===================== -->
+<!-- ===================== INTERFACE ONE-PAGE ===================== -->
 <script>
-const C={wine:'#4E191E',wine2:'#8A3A42',wineL:'#D8B4B8',wineM:'#A8636B',gold:'#B89758',goldL:'#E6D7B4',sage:'#4D7C6F',sageL:'#B9D1C9',terra:'#C85A32',terraL:'#E8B49F',amber:'#C08A1E',ink:'#2B2024',mute:'#857A76',grid:'#F1EAE5',zero:'#C2B5AF'};
+const C={wine:'#4E191E',wine2:'#7D2E36',wine3:'#A6565E',wineL:'#EBD8DA',gold:'#B89758',gold2:'#D4B475',goldL:'#EFE3C8',dark:'#231114',sage:'#4D7C6F',terra:'#C85A32',terraL:'#E8B49F',amber:'#C08A1E',ink:'#1D1517',mute:'#7E726E',grid:'#EFEAE6',zero:'#C8BCB6'};
 const brl=(n,d=2)=>(n<0?'-':'')+'R$ '+Math.abs(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const brl0=n=>brl(n,0);
+function brlFancy(n){const s=brl(n,2),p=s.split(',');return p[0]+`<span class="dec">,${p[1]}</span>`;}
 const kfmt=n=>{const a=Math.abs(n),s=n<0?'-':'';if(a>=1e6)return s+'R$ '+(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi';if(a>=1000)return s+'R$ '+(a/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';return s+'R$ '+Math.round(a);};
 const pct=(v,d=0)=>(isFinite(v)?v*100:0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const todayD=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 const todayMes=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1);};
-const todayISO=()=>{const t=new Date();return todayMes()+'-'+pad(t.getDate());};
+const rangeTxt=(y,m,s)=>[`01–07`,`08–14`,`15–21`,`22–${dim(y,m)}`][s-1]+' '+MES_AB[m-1];
 
-const ICON={
-  geral:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
-  semanas:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>',
-  equipe:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.8.2 5 2.2 5 5.4"/></svg>',
-  despesas:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
-  reservas:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
-  projecoes:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
-  detalhe:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>',
-  spark:'<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>'
+const IC={
+  wallet:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M16 12h5"/></svg>',
+  up:'<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+  down:'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></svg>',
+  bag:'<svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>',
+  spark:'<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>',
+  bank:'<svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l9 5H3l9-5z"/></svg>'
 };
-const VIEWS=[
-  {id:'geral',label:'Visão Geral',short:'Geral',sub:'Resumo do mês',fn:()=>vGeral()},
-  {id:'semanas',label:'Semanas',short:'Semanas',sub:'Ritmo e saldo semana a semana',fn:()=>vSemanas()},
-  {id:'equipe',label:'Equipe',short:'Equipe',sub:'Janaine × Lohana',fn:()=>vEquipe()},
-  {id:'despesas',label:'Despesas',short:'Despesas',sub:'Contas e categorias',fn:()=>vDespesas()},
-  {id:'reservas',label:'Reservas',short:'Reservas',sub:'Emergência e investimentos',fn:()=>vReservas()},
-  {id:'projecoes',label:'Projeções',short:'Projeções',sub:'Metas e próximos meses',fn:()=>vProjecoes()},
-  {id:'detalhe',label:'Detalhamento',short:'Tabela',sub:'Conferência semanal',fn:()=>vDetalhe()}
-];
 
-let MODEL=build(demo()),SOURCE='Base de demonstração (dados fictícios).';
-const ST={view:(location.hash||'#geral').slice(1),mes:null,detAll:false};
+let MODEL=build(demo()),IS_DEMO=true,SOURCE='Base de demonstração';
+const ST={mes:null,txFilter:'todos'};
 let TIPS=[],CHARTS=[];
 
-/* ---------- utilidades de estado ---------- */
 const idx=()=>MODEL.months.findIndex(m=>m.mes===ST.mes);
 const curM=()=>MODEL.months[idx()];
 const prevM=()=>MODEL.months[idx()-1]||null;
 const win=(b,a)=>{const i=idx();return MODEL.months.slice(Math.max(0,i-b),i+a+1);};
 function defaultMes(){const ms=MODEL.months;if(!ms.length)return null;const t=todayMes();if(ms.some(m=>m.mes===t))return t;const r=[...ms].reverse().find(m=>m.rG>0);return(r||ms[ms.length-1]).mes;}
 function shiftMes(n){const i=idx()+n;if(i>=0&&i<MODEL.months.length){ST.mes=MODEL.months[i].mes;render();}}
+function pickMes(m){if(MODEL.months.some(x=>x.mes===m)){ST.mes=m;render();}}
 
-/* ---------- componentes ---------- */
 const tipId=h=>{TIPS.push(h);return TIPS.length-1;};
 function chart(fn){const id='c'+CHARTS.length;CHARTS.push(()=>{const el=document.getElementById(id);if(el)fn(el);});return `<div class="chart" id="${id}"></div>`;}
-const box=(t,sub,body,cls='')=>`<div class="card ${cls}"><h3>${t}</h3>${sub?`<div class="cs">${sub}</div>`:''}${body}</div>`;
-const prog=(r,c)=>`<div class="prog"><span style="width:${Math.max(0,Math.min(1,r||0))*100}%;background:${c}"></span></div>`;
-const pill=(t,c)=>`<span class="pill" style="color:${c};background:${c}1F">● ${t}</span>`;
+const pill=(t,c)=>`<span class="pill" style="color:${c};background:${c}1E">● ${t}</span>`;
 const statusPill=s=>pill(s,s==='Pago'?C.sage:s==='Projetado'?C.gold:C.terra);
 function delta(cur,prev,lbl,goodUp=true){
-  if(prev==null)return `<span class="dl mute">sem mês anterior</span>`;
+  if(prev==null)return `<span class="dl mute">1º mês</span>`;
   if(Math.abs(prev)<1)return `<span class="dl mute">— vs. ${lbl}</span>`;
   const d=(cur-prev)/Math.abs(prev),up=d>=0,good=up===goodUp;
   return `<span class="dl ${good?'pos':'neg'}">${up?'▲':'▼'} ${pct(Math.abs(d),1)} vs. ${lbl}</span>`;
 }
-function kpi(o){return `<div class="card kpi ${o.hero?'hero':''}"><div class="kt"><span>${o.title}</span>${o.badge||''}</div><div class="kv ${o.small?'sm':''}" ${o.accent?`style="color:${o.accent}"`:''}>${o.value}</div>${o.delta||''}${o.extra||''}${o.sub?`<div class="ks">${o.sub}</div>`:''}</div>`;}
-function splitBar(j,l,hero){const t=(j+l)||1,cj=hero?'#E7CF9C':C.wine,cl=hero?'rgba(255,255,255,.45)':C.gold;
-  return `<div class="split"><span style="width:${j/t*100}%;background:${cj}"></span><span style="width:${l/t*100}%;background:${cl}"></span></div><div class="splitlg"><span><i style="background:${cj}"></i>Janaine <b>${brl0(j)}</b></span><span><i style="background:${cl}"></i>Lohana <b>${brl0(l)}</b></span></div>`;}
-function semaf(lucro,rec){if(rec<=0&&lucro===0)return{c:C.mute,t:'Sem dados'};if(lucro<0)return{c:C.terra,t:'Atenção: prejuízo projetado'};if(lucro/Math.max(rec,1)<.1)return{c:C.amber,t:'Margem apertada'};return{c:C.sage,t:'Resultado saudável'};}
-function insight(txt,s){return `<div class="insight"><div class="ii">${ICON.spark}</div><div class="grow"><div class="il">Resumo</div><p>${txt}</p></div>${s?pill(s.t,s.c):''}</div>`;}
-const guide=arr=>`<details class="guide"><summary>Como ler esta tela</summary><ul>${arr.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+function semaf(lucro,rec){if(rec<=0&&lucro===0)return{c:C.mute,t:'Sem dados'};if(lucro<0)return{c:C.terra,t:'Atenção: prejuízo'};if(lucro/Math.max(rec,1)<.1)return{c:C.amber,t:'Margem apertada'};return{c:C.sage,t:'Mês saudável'};}
 function legend(items){return `<div class="legend">${items.map(i=>`<span><i class="${i.line?'ln':''}" style="background:${i.dash?`repeating-linear-gradient(90deg,${i.color} 0 4px,transparent 4px 7px)`:i.color}"></i>${i.name}</span>`).join('')}</div>`;}
-function heat(v,mx){const a=(.08+.42*Math.min(1,Math.abs(v)/(mx||1))).toFixed(2);return v>=0?`rgba(77,124,111,${a})`:`rgba(200,90,50,${a})`;}
-const rangeTxt=(y,m,s)=>[`01–07`,`08–14`,`15–21`,`22–${dim(y,m)}`][s-1]+' '+MES_AB[m-1];
-function weekStatus(y,m,s){const st=new Date(y,m-1,[1,8,15,22][s-1]),en=new Date(y,m-1,[7,14,21,dim(y,m)][s-1]),t=todayD();if(t>en)return['Encerrada',C.mute];if(t>=st)return['Em andamento',C.gold];return['Futura',C.wine2];}
-
-/* ---------- gráficos SVG ---------- */
+function heat(v,mx){const a=(.08+.38*Math.min(1,Math.abs(v)/(mx||1))).toFixed(2);return v>=0?`rgba(77,124,111,${a})`:`rgba(200,90,50,${a})`;}
 function scale(mn,mx,n=4){if(mx-mn<1)mx=mn+1000;const raw=(mx-mn)/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p,st=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;return{lo:Math.floor(mn/st)*st,hi:Math.ceil(mx/st)*st,st};}
-const colorOf=(se,v,i)=>typeof se.color==='function'?se.color(v,i):se.color;
 
-function colsChart(el,c){
-  const W=el.clientWidth||600,mob=W<520,H=c.H||(mob?230:280);
-  const m={l:mob?50:62,r:c.endLabel?(mob?60:76):12,t:14,b:28};
-  const L=c.labels,n=L.length,S=c.series||[],LN=c.lines||[];
-  const stacks=[...new Set(S.map(s=>s.stack||'_'))];
-  const vals=[0];
-  for(let i=0;i<n;i++)stacks.forEach(st=>{let p=0,q=0;S.filter(s=>(s.stack||'_')===st).forEach(s=>{const v=s.values[i]||0;if(v>=0)p+=v;else q+=v;});vals.push(p,q);});
-  LN.forEach(l=>l.values.forEach(v=>{if(v!=null)vals.push(v);}));
-  let mn=Math.min(...vals),mx=Math.max(...vals);if(mx>0)mx*=1.13;if(mn<0)mn*=1.13;
-  const sc=scale(mn,mx),ih=H-m.t-m.b,iw=W-m.l-m.r;
-  const y=v=>m.t+ih*(1-(v-sc.lo)/(sc.hi-sc.lo));
-  const pw=iw/n,gw=Math.min(pw*.68,stacks.length*(mob?40:58)),bw=stacks.length?gw/stacks.length:0,cx=i=>m.l+pw*i+pw/2;
-  let s='';
-  for(let k=0;sc.lo+k*sc.st<=sc.hi+sc.st/2;k++){const v=sc.lo+k*sc.st,yy=y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="${Math.abs(v)<sc.st/1e6?C.zero:C.grid}"/><text class="ax" x="${m.l-8}" y="${yy+4}" text-anchor="end">${kfmt(v)}</text>`;}
-  const every=Math.max(1,Math.ceil(n/Math.max(1,Math.floor(iw/(mob?46:62)))));
-  for(let i=0;i<n;i++){
-    const x0=cx(i)-gw/2;
-    stacks.forEach((st,k)=>{let p=0,q=0;
-      S.filter(se=>(se.stack||'_')===st).forEach(se=>{const v=se.values[i];if(!v)return;let a,b;if(v>=0){a=p;b=p+v;p=b;}else{a=q;b=q+v;q=b;}
-        const yt=y(Math.max(a,b)),yb=y(Math.min(a,b));s+=`<rect x="${x0+k*bw+1}" y="${yt}" width="${Math.max(1,bw-2)}" height="${Math.max(.6,yb-yt)}" rx="3" fill="${colorOf(se,v,i)}"/>`;});
-      if(c.totals!==false&&bw>=(mob?26:30)&&(p||q)){const t=p+q;if(Math.abs(t)>=1)s+=`<text x="${x0+k*bw+bw/2}" y="${t>=0?y(p)-5:y(q)+13}" text-anchor="middle" font-size="${mob?9.5:11}" font-weight="600" fill="${C.ink}">${kfmt(t)}</text>`;}
-    });
-    if(i%every===0)s+=`<text class="ax" x="${cx(i)}" y="${H-8}" text-anchor="middle">${L[i]}</text>`;
+/* Mini Sparkline (Velo / Wealth Management style) */
+function sparkline(vals,color){
+  if(!vals||vals.length<2)return '';
+  const W=84,H=30,mn=Math.min(...vals),mx=Math.max(...vals),rg=(mx-mn)||1;
+  const pts=vals.map((v,i)=>[2+i/(vals.length-1)*(W-4),H-4-((v-mn)/rg)*(H-8)]);
+  const d=smoothPath(pts);
+  const gid='sp'+Math.random().toString(36).slice(2,7);
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="overflow:visible;flex:none"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".28"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${pts[pts.length-1][0]} ${H} L${pts[0][0]} ${H} Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="2.8" fill="#fff" stroke="${color}" stroke-width="2"/></svg>`;
+}
+
+/* Curva Bezier suave (Velo Cash Flow style) */
+function smoothPath(pts){
+  if(pts.length<2)return '';
+  let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    const c1x=p1[0]+(p2[0]-p0[0])/6,c1y=p1[1]+(p2[1]-p0[1])/6;
+    const c2x=p2[0]-(p3[0]-p1[0])/6,c2y=p2[1]-(p3[1]-p1[1])/6;
+    d+=` C${c1x.toFixed(1)} ${c1y.toFixed(1)},${c2x.toFixed(1)} ${c2y.toFixed(1)},${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
   }
-  LN.forEach(l=>{
-    let d='',on=false,last=null;const pts=[];
-    l.values.forEach((v,i)=>{if(v==null){on=false;return;}const X=cx(i),Y=y(v);d+=(on?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1);on=true;pts.push([X,Y]);last=[X,Y,v];});
-    if(!pts.length)return;
-    if(l.fill){const y0=y(Math.max(sc.lo,0));s+=`<path d="M${pts[0][0]} ${y0} ${pts.map(p=>`L${p[0]} ${p[1]}`).join(' ')} L${pts[pts.length-1][0]} ${y0}Z" fill="${l.color}" opacity=".10"/>`;}
-    s+=`<path d="${d}" fill="none" stroke="${l.color}" stroke-width="${l.width||2.5}" ${l.dash?`stroke-dasharray="${l.dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
-    if(l.dots!==false)pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${mob?2.6:3.3}" fill="#fff" stroke="${l.color}" stroke-width="2"/>`);
-    if(c.endLabel&&l.endLabel!==false&&last)s+=`<text x="${last[0]+9}" y="${last[1]+4}" font-size="11.5" font-weight="700" fill="${l.color}">${kfmt(last[2])}</text>`;
+  return d;
+}
+
+/* Gráfico 1: Barras estilo Raxon (mês selecionado em destaque com gradiente + linha de meta) */
+function raxonBars(el,months){
+  const W=el.clientWidth||600,mob=W<520,H=mob?235:270,m={l:mob?46:58,r:10,t:24,b:28};
+  const n=months.length,vals=[0,...months.map(x=>x.pG),...months.map(x=>x.meta||0)];
+  const sc=scale(0,Math.max(...vals)*1.15);
+  const iw=W-m.l-m.r,ih=H-m.t-m.b,pw=iw/n,bw=Math.min(pw*.66,mob?32:48);
+  const y=v=>m.t+ih*(1-(v-sc.lo)/(sc.hi-sc.lo)),cx=i=>m.l+pw*i+pw/2;
+  const gid='rg'+Math.random().toString(36).slice(2,6);
+  let s=`<defs>
+    <linearGradient id="${gid}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${C.wine}" stop-opacity=".88"/><stop offset="100%" stop-color="${C.wine}" stop-opacity=".14"/></linearGradient>
+    <linearGradient id="${gid}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DDD4CE" stop-opacity=".65"/><stop offset="100%" stop-color="#F5F0EC" stop-opacity=".15"/></linearGradient>
+  </defs>`;
+  for(let k=0;sc.lo+k*sc.st<=sc.hi+sc.st/2;k++){
+    const v=sc.lo+k*sc.st,yy=y(v);
+    s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="${v===0?C.zero:C.grid}"/>`;
+    s+=`<text class="ax" x="${m.l-8}" y="${yy+4}" text-anchor="end">${kfmt(v)}</text>`;
+  }
+  const metaPts=[];
+  months.forEach((mo,i)=>{
+    const act=mo.mes===ST.mes,x0=cx(i)-bw/2,yp=y(mo.pG),yr=y(mo.rG),y0=y(0);
+    // Barra projetada (gradiente suave) + cap superior
+    s+=`<rect x="${x0}" y="${yp}" width="${bw}" height="${Math.max(1,y0-yp)}" rx="6" fill="url(#${gid}${act?'a':'n'})"/>`;
+    // Parte realizada (base sólida sutil)
+    if(mo.rG>0)s+=`<rect x="${x0}" y="${yr}" width="${bw}" height="${Math.max(1,y0-yr)}" rx="5" fill="${act?C.wine:C.wine3}" opacity="${act?.92:.36}"/>`;
+    // Top cap estilo Raxon
+    s+=`<line x1="${x0+2}" x2="${x0+bw-2}" y1="${yp}" y2="${yp}" stroke="${act?C.gold:'#B8ADA7'}" stroke-width="${act?3:2}" stroke-linecap="round"/>`;
+    if(act||(!mob&&mo.pG>0))s+=`<text x="${cx(i)}" y="${yp-8}" text-anchor="middle" font-size="${act?11.5:10}" font-weight="${act?700:500}" fill="${act?C.wine:C.mute}">${kfmt(mo.pG)}</text>`;
+    s+=`<text class="ax" x="${cx(i)}" y="${H-8}" text-anchor="middle" ${act?`style="fill:${C.wine};font-weight:700"`:''}>${mesCurto(mo.mes)}</text>`;
+    if(mo.meta>0)metaPts.push([cx(i),y(mo.meta)]);
+    s+=`<rect class="band" onclick="pickMes('${mo.mes}')" data-t="${tipId(`<b>${cap(mesNome(mo.mes))}</b><div>Projetado: <b>${brl0(mo.pG)}</b></div><div>Realizado: <b>${brl0(mo.rG)}</b></div><div>Lucro líquido: <b>${brl0(mo.lucro)}</b></div>${mo.meta?`<div>Meta: ${brl0(mo.meta)}</div>`:''}<div style="opacity:.7;margin-top:3px">Clique para focar este mês</div>`)}" x="${m.l+pw*i}" y="${m.t}" width="${pw}" height="${ih}"/>`;
   });
-  for(let i=0;i<n;i++){
-    const rows=[...S,...LN].filter(se=>se.values[i]!=null&&se.values[i]!==0&&!se.noTip).map(se=>`<div><span style="color:${colorOf(se,se.values[i],i)}">●</span> ${se.name}: <b style="color:#fff">${brl0(se.values[i])}</b></div>`).join('');
-    s+=`<rect class="band" data-t="${tipId(`<b>${c.tipTitle?c.tipTitle(i):L[i]}</b>${rows||'<div>Sem valores</div>'}${c.tipExtra?c.tipExtra(i):''}`)}" x="${m.l+pw*i}" y="${m.t}" width="${pw}" height="${ih}"/>`;
-  }
-  const lg=c.legend===false?'':legend([...S.filter(x=>!x.noLegend).map(x=>({name:x.name,color:x.legendColor||colorOf(x,1,0)})),...LN.filter(x=>!x.noLegend).map(x=>({name:x.name,color:x.color,line:1,dash:!!x.dash}))]);
-  el.innerHTML=lg+`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  if(metaPts.length>1)s+=`<path d="${smoothPath(metaPts)}" fill="none" stroke="${C.gold}" stroke-width="1.8" stroke-dasharray="4 4" pointer-events="none"/>`;
+  el.innerHTML=legend([{name:'Mês selecionado (destaque)',color:C.wine},{name:'Já realizado',color:C.wine3},{name:'Meta mensal',color:C.gold,line:1,dash:1}])+`<svg width="${W}" height="${H}">${s}</svg>`;
 }
 
-function hbar(el,items,o={}){
-  const W=el.clientWidth||500,mob=W<520;
-  if(!items.length){el.innerHTML='<div class="empty">Sem lançamentos no período.</div>';return;}
-  const rh=mob?32:35,lw=Math.min(mob?122:178,W*.4),rr=mob?66:82,H=items.length*rh+4,mx=Math.max(...items.map(i=>i.value),1);
+/* Gráfico 2: Curva suave estilo Velo (Fluxo semanal: Caixa Projetado vs. Bancário Real) */
+function veloFlow(el,ws){
+  const W=el.clientWidth||460,mob=W<420,H=mob?205:225,m={l:mob?46:56,r:18,t:28,b:26};
+  const all=[0,...ws.map(w=>w.caixa),...ws.map(w=>w.banco)];
+  const sc=scale(Math.min(...all),Math.max(...all)*1.12);
+  const iw=W-m.l-m.r,ih=H-m.t-m.b,x=i=>m.l+(ws.length===1?iw/2:i/(ws.length-1)*iw),y=v=>m.t+ih*(1-(v-sc.lo)/(sc.hi-sc.lo));
   let s='';
-  items.forEach((it,i)=>{const y0=i*rh+2,w=Math.max(2,(W-lw-rr)*it.value/mx),maxc=Math.floor(lw/6.8),lab=it.label.length>maxc?it.label.slice(0,maxc-1)+'…':it.label;
-    s+=`<text x="${lw-10}" y="${y0+rh/2+4}" text-anchor="end" font-size="12.5" fill="${C.ink}">${esc(lab)}</text><rect x="${lw}" y="${y0+7}" width="${w}" height="${rh-14}" rx="4" fill="${it.color}"/><text x="${lw+w+8}" y="${y0+rh/2+4}" font-size="12" font-weight="600" fill="${C.ink}">${kfmt(it.value)}</text><rect class="band" data-t="${tipId(`<b>${esc(it.label)}</b><div>${brl(it.value)}</div>${it.tip||''}`)}" x="0" y="${y0}" width="${W}" height="${rh}"/>`;});
-  el.innerHTML=(o.legend?legend(o.legend):'')+`<svg width="${W}" height="${H}">${s}</svg>`;
+  for(let k=0;sc.lo+k*sc.st<=sc.hi+sc.st/2;k++){const v=sc.lo+k*sc.st,yy=y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="${v===0?C.zero:C.grid}"/><text class="ax" x="${m.l-8}" y="${yy+4}" text-anchor="end">${kfmt(v)}</text>`;}
+  const pC=ws.map((w,i)=>[x(i),y(w.caixa)]),pB=ws.map((w,i)=>[x(i),y(w.banco)]);
+  const gid='vf'+Math.random().toString(36).slice(2,6);
+  s+=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${C.sage}" stop-opacity=".18"/><stop offset="100%" stop-color="${C.sage}" stop-opacity="0"/></linearGradient></defs>`;
+  s+=`<path d="${smoothPath(pC)} L${pC[pC.length-1][0]} ${y(Math.max(sc.lo,0))} L${pC[0][0]} ${y(Math.max(sc.lo,0))} Z" fill="url(#${gid})"/>`;
+  s+=`<path d="${smoothPath(pB)}" fill="none" stroke="${C.gold}" stroke-width="2" stroke-dasharray="4 4"/>`;
+  s+=`<path d="${smoothPath(pC)}" fill="none" stroke="${C.sage}" stroke-width="2.6" stroke-linecap="round"/>`;
+  ws.forEach((w,i)=>{
+    const cx=x(i),cy=y(w.caixa),isLast=i===ws.length-1;
+    s+=`<circle cx="${cx}" cy="${y(w.banco)}" r="3" fill="#fff" stroke="${C.gold}" stroke-width="1.8"/>`;
+    s+=`<circle cx="${cx}" cy="${cy}" r="${isLast?5:3.8}" fill="#fff" stroke="${C.sage}" stroke-width="2.4"/>`;
+    if(isLast){
+      const bx=Math.min(W-108,Math.max(m.l,cx-52)),by=Math.max(2,cy-32);
+      s+=`<rect x="${bx}" y="${by}" width="104" height="22" rx="11" fill="${C.dark}"/><text x="${bx+52}" y="${by+14.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${kfmt(w.caixa)}</text>`;
+    }
+    s+=`<text class="ax" x="${cx}" y="${H-6}" text-anchor="middle">S${w.s}</text>`;
+    const pw=iw/ws.length;
+    s+=`<rect class="band" data-t="${tipId(`<b>Semana ${w.s} (${rangeTxt(w.y,w.m,w.s)})</b><div>Receita projetada: <b>${brl0(w.pG)}</b></div><div>Resultado da semana: <b>${brl0(w.disp)}</b></div><div>Caixa projetado: <b>${brl0(w.caixa)}</b></div><div>Saldo bancário real: <b>${brl0(w.banco)}</b></div>`)}" x="${cx-pw/2}" y="${m.t}" width="${pw}" height="${ih}"/>`;
+  });
+  el.innerHTML=legend([{name:'Caixa projetado',color:C.sage,line:1},{name:'Saldo bancário real',color:C.gold,line:1,dash:1}])+`<svg width="${W}" height="${H}">${s}</svg>`;
 }
 
+/* Gráfico 3: Cascata simplificada (responsiva) */
 function waterfall(el,steps){
-  const W=el.clientWidth||600,mob=W<640;let run=0;
+  const W=el.clientWidth||540,mob=W<540;let run=0;
   const seg=steps.map(st=>{if(st.type==='t'){run=st.value;return[Math.min(0,st.value),Math.max(0,st.value),st.value];}const a=run;run+=st.value;return[Math.min(a,run),Math.max(a,run),run];});
-  const sc=scale(Math.min(0,...seg.map(x=>x[0])),Math.max(1,...seg.map(x=>x[1]))*1.1);
+  const sc=scale(Math.min(0,...seg.map(x=>x[0])),Math.max(1,...seg.map(x=>x[1]))*1.12);
   const val=st=>(st.type==='d'?(st.value<0?'−':'+'):'')+kfmt(Math.abs(st.value));
-  const tip=(st)=>`data-t="${tipId(`<b>${st.label}</b><div>${st.type==='d'?(st.value<0?'Saída: ':'Entrada: '):''}${brl(Math.abs(st.value))}</div>${st.help?`<div style="opacity:.8">${st.help}</div>`:''}`)}"`;
+  const tip=st=>`data-t="${tipId(`<b>${st.label}</b><div>${brl(Math.abs(st.value))}</div>${st.help?`<div style="opacity:.75">${st.help}</div>`:''}`)}"`;
   let s='';
   if(mob){
-    const lw=Math.min(128,W*.38),rr=70,rh=34,H=steps.length*rh+6,iw=W-lw-rr,x=v=>lw+iw*(v-sc.lo)/(sc.hi-sc.lo);
+    const lw=Math.min(118,W*.36),rr=64,rh=33,H=steps.length*rh+4,iw=W-lw-rr,x=v=>lw+iw*(v-sc.lo)/(sc.hi-sc.lo);
     s+=`<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H}" stroke="${C.zero}"/>`;
-    steps.forEach((st,i)=>{const[a,b,end]=seg[i],y0=i*rh+3;
-      s+=`<text x="${lw-8}" y="${y0+rh/2+4}" text-anchor="end" font-size="11.5" fill="${C.ink}" ${st.type==='t'?'font-weight="700"':''}>${st.label}</text><rect x="${x(a)}" y="${y0+6}" width="${Math.max(1.5,x(b)-x(a))}" height="${rh-12}" rx="3" fill="${st.color}"/><text x="${x(b)+6}" y="${y0+rh/2+4}" font-size="11.5" font-weight="600" fill="${C.ink}">${val(st)}</text>`;
-      if(i<steps.length-1)s+=`<line x1="${x(end)}" x2="${x(end)}" y1="${y0+rh-6}" y2="${y0+rh+6}" stroke="#B5A8A2" stroke-dasharray="2 2"/>`;
+    steps.forEach((st,i)=>{const[a,b,end]=seg[i],y0=i*rh+2;
+      s+=`<text x="${lw-8}" y="${y0+rh/2+4}" text-anchor="end" font-size="11.5" fill="${C.ink}" ${st.type==='t'?'font-weight="700"':''}>${st.label}</text><rect x="${x(a)}" y="${y0+6}" width="${Math.max(2,x(b)-x(a))}" height="${rh-12}" rx="4" fill="${st.color}"/><text x="${x(b)+6}" y="${y0+rh/2+4}" font-size="11" font-weight="600" fill="${C.ink}">${val(st)}</text>`;
       s+=`<rect class="band" ${tip(st)} x="0" y="${y0}" width="${W}" height="${rh}"/>`;});
     el.innerHTML=`<svg width="${W}" height="${H}">${s}</svg>`;
   }else{
-    const H=330,m={l:62,r:8,t:22,b:46},ih=H-m.t-m.b,pw=(W-m.l-m.r)/steps.length,y=v=>m.t+ih*(1-(v-sc.lo)/(sc.hi-sc.lo));
-    for(let k=0;sc.lo+k*sc.st<=sc.hi+sc.st/2;k++){const v=sc.lo+k*sc.st,yy=y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="${Math.abs(v)<sc.st/1e6?C.zero:C.grid}"/><text class="ax" x="${m.l-8}" y="${yy+4}" text-anchor="end">${kfmt(v)}</text>`;}
+    const H=275,m={l:56,r:8,t:22,b:44},ih=H-m.t-m.b,pw=(W-m.l-m.r)/steps.length,y=v=>m.t+ih*(1-(v-sc.lo)/(sc.hi-sc.lo));
+    for(let k=0;sc.lo+k*sc.st<=sc.hi+sc.st/2;k++){const v=sc.lo+k*sc.st,yy=y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="${v===0?C.zero:C.grid}"/><text class="ax" x="${m.l-8}" y="${yy+4}" text-anchor="end">${kfmt(v)}</text>`;}
     steps.forEach((st,i)=>{const[a,b,end]=seg[i],x0=m.l+pw*i+pw*.16,w=pw*.68,yt=y(b),yb=y(a);
-      s+=`<rect x="${x0}" y="${yt}" width="${w}" height="${Math.max(1.5,yb-yt)}" rx="3" fill="${st.color}"/><text x="${x0+w/2}" y="${yt-6}" text-anchor="middle" font-size="12" font-weight="700" fill="${C.ink}">${val(st)}</text>`;
-      const wd=st.label.split(' '),h=Math.ceil(wd.length/2);[wd.slice(0,h).join(' '),wd.slice(h).join(' ')].forEach((t,j)=>{if(t)s+=`<text x="${x0+w/2}" y="${H-m.b+17+j*14}" text-anchor="middle" font-size="11.5" fill="${st.type==='t'?C.ink:C.mute}" ${st.type==='t'?'font-weight="600"':''}>${t}</text>`;});
-      if(i<steps.length-1)s+=`<line x1="${x0+w}" x2="${x0+pw}" y1="${y(end)}" y2="${y(end)}" stroke="#B5A8A2" stroke-dasharray="2 3"/>`;
+      s+=`<rect x="${x0}" y="${yt}" width="${w}" height="${Math.max(2,yb-yt)}" rx="5" fill="${st.color}"/><text x="${x0+w/2}" y="${yt-6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${C.ink}">${val(st)}</text>`;
+      const wd=st.label.split(' '),h=Math.ceil(wd.length/2);[wd.slice(0,h).join(' '),wd.slice(h).join(' ')].forEach((t,j)=>{if(t)s+=`<text x="${x0+w/2}" y="${H-m.b+16+j*13}" text-anchor="middle" font-size="11" fill="${st.type==='t'?C.ink:C.mute}" ${st.type==='t'?'font-weight="600"':''}>${t}</text>`;});
+      if(i<steps.length-1)s+=`<line x1="${x0+w}" x2="${x0+pw}" y1="${y(end)}" y2="${y(end)}" stroke="#C2B6B0" stroke-dasharray="2 3"/>`;
       s+=`<rect class="band" ${tip(st)} x="${m.l+pw*i}" y="${m.t}" width="${pw}" height="${ih}"/>`;});
     el.innerHTML=`<svg width="${W}" height="${H}">${s}</svg>`;
   }
 }
 
-function donut(el,items){
-  const tot=items.reduce((a,b)=>a+b.value,0);
-  if(tot<=0){el.innerHTML='<div class="empty">Sem despesas no período.</div>';return;}
-  const W=el.clientWidth||400,sz=Math.min(190,Math.max(140,W*.42)),r=sz/2-2,ir=r*.64,c0=sz/2;
-  let a0=-Math.PI/2,s='';const P=(R,a)=>[c0+R*Math.cos(a),c0+R*Math.sin(a)];
-  items.forEach(it=>{if(it.value<=0)return;const ang=it.value/tot*Math.PI*2,t=`data-t="${tipId(`<b>${it.label}</b><div>${brl(it.value)} · ${pct(it.value/tot)}</div>`)}"`;
-    if(ang>=Math.PI*2-1e-6){s+=`<circle cx="${c0}" cy="${c0}" r="${(r+ir)/2}" fill="none" stroke="${it.color}" stroke-width="${r-ir}" ${t}/>`;}
-    else{const a1=a0+ang,lg=ang>Math.PI?1:0,[x1,y1]=P(r,a0),[x2,y2]=P(r,a1),[x3,y3]=P(ir,a1),[x4,y4]=P(ir,a0);
-      s+=`<path d="M${x1} ${y1}A${r} ${r} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${ir} ${ir} 0 ${lg} 0 ${x4} ${y4}Z" fill="${it.color}" stroke="#fff" stroke-width="2" ${t} style="cursor:pointer"/>`;a0=a1;}});
-  s+=`<text x="${c0}" y="${c0-1}" text-anchor="middle" font-size="17" font-weight="700" fill="${C.ink}">${kfmt(tot)}</text><text x="${c0}" y="${c0+17}" text-anchor="middle" font-size="11" fill="${C.mute}">total do mês</text>`;
-  el.innerHTML=`<div class="donut"><svg width="${sz}" height="${sz}">${s}</svg><div class="dlg">${items.map(it=>`<div class="dlrow"><i style="background:${it.color}"></i><span>${it.label}</span><b>${pct(it.value/tot)}</b><em>${brl0(it.value)}</em></div>`).join('')}</div></div>`;
+/* Gráfico 4: Barras horizontais de categorias */
+function hbar(el,items){
+  const W=el.clientWidth||460,mob=W<440;
+  if(!items.length){el.innerHTML='<div class="empty">Sem despesas operacionais neste mês.</div>';return;}
+  const rh=mob?31:34,lw=Math.min(mob?118:156,W*.38),rr=mob?62:76,H=items.length*rh+4,mx=Math.max(...items.map(i=>i.value),1);
+  let s='';
+  items.forEach((it,i)=>{const y0=i*rh+2,w=Math.max(3,(W-lw-rr)*it.value/mx),mc=Math.floor(lw/6.8),lab=it.label.length>mc?it.label.slice(0,mc-1)+'…':it.label;
+    s+=`<text x="${lw-10}" y="${y0+rh/2+4}" text-anchor="end" font-size="12" fill="${C.ink}">${esc(lab)}</text><rect x="${lw}" y="${y0+7}" width="${w}" height="${rh-14}" rx="5" fill="${it.color}"/><text x="${lw+w+8}" y="${y0+rh/2+4}" font-size="12" font-weight="600" fill="${C.ink}">${kfmt(it.value)}</text><rect class="band" data-t="${tipId(`<b>${esc(it.label)}</b><div>${brl(it.value)}</div><div style="opacity:.75">${it.tipo}</div>`)}" x="0" y="${y0}" width="${W}" height="${rh}"/>`;});
+  el.innerHTML=legend([{name:'Fixa',color:C.wine},{name:'Variável',color:C.gold}])+`<svg width="${W}" height="${H}">${s}</svg>`;
 }
 
-/* ---------- TELAS ---------- */
-function upcoming(n){let it=MODEL.items.filter(x=>x.status!=='Pago'&&x.efet>0&&x.mes>=ST.mes);if(ST.mes===todayMes())it=it.filter(x=>x.iso>=todayISO());return it.slice(0,n);}
-function vencList(arr){if(!arr.length)return '<div class="empty">Nenhuma conta pendente a partir deste mês.</div>';
-  return `<div class="list">${arr.map(x=>`<div class="it"><div class="date"><b>${pad(x.d)}</b><small>${MES_AB[x.m-1]}</small></div><div class="grow"><div class="nm">${esc(x.forn)}</div><div class="ct">${esc(x.cat)}</div></div><div class="rt"><div class="vl">${brl0(x.efet)}</div>${statusPill(x.status)}</div></div>`).join('')}</div>`;}
-function catsOf(mes,s){const cats={};MODEL.items.filter(x=>x.mes===mes&&(s==null||x.s===s)&&x.cat!=='Repasse Profissional').forEach(x=>{const c=cats[x.cat]||(cats[x.cat]={v:0,f:0});c.v+=x.efet;if(x.tipo==='Fixo')c.f+=x.efet;});
-  return Object.entries(cats).map(([k,o])=>({label:k,value:o.v,color:o.f>=o.v/2?C.wine:C.gold,tip:`<div style="opacity:.8">${o.f>=o.v/2?'Despesa fixa':'Despesa variável'}</div>`})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);}
-function waterSteps(M){return[
-  {label:'Receita projetada',value:M.pG,type:'t',color:C.wine,help:'Já realizado + agenda'},
-  {label:'Repasse Lohana',value:-M.rep,type:'d',color:C.terraL,help:pct(MODEL.P.com)+' da produção da Lohana'},
-  {label:'Receita líquida',value:M.liq,type:'t',color:C.wine2},
-  {label:'Despesas fixas',value:-M.fix,type:'d',color:C.terra,help:'Inclui pró-labore'},
-  {label:'Despesas variáveis',value:-M.vari,type:'d',color:C.terra,help:'Compras e gastos avulsos'},
-  {label:'Lucro líquido',value:M.lucro,type:'t',color:M.lucro>=0?C.sage:C.terra},
-  {label:'Reserva',value:-M.res,type:'d',color:C.gold,help:pct(MODEL.P.res)+' da receita líquida'},
-  {label:'Investimento',value:-M.inv,type:'d',color:C.goldL,help:pct(MODEL.P.inv)+' da receita líquida'},
-  {label:'Disponível',value:M.disp,type:'t',color:M.disp>=0?C.sage:C.terra,help:'Livre para retirada ou caixa'}];}
-
-function vGeral(){
-  const M=curM(),PV=prevM(),pn=PV?mesCurto(PV.mes):'',sm=semaf(M.lucro,M.pG),Wm=win(5,2),pr=M.pG?M.rG/M.pG:0;
-  const frase=`${cap(mesNome(M.mes))} deve fechar com receita de <b>${brl0(M.pG)}</b> e lucro líquido de <b>${brl0(M.lucro)}</b>${PV&&Math.abs(PV.lucro)>=1?`, ${M.lucro>=PV.lucro?'acima':'abaixo'} de ${MESES[PV.m-1]} (${brl0(PV.lucro)})`:''}. Até agora, <b>${pct(pr)}</b> da receita prevista já foi realizada e o caixa deve terminar o mês em <b>${brl0(M.caixa)}</b>.`;
-  return insight(frase,sm)+guide(['O cartão vinho mostra quanto o studio deve faturar no mês: o que já entrou mais o que está agendado.','As etiquetas ▲ / ▼ comparam com o mês anterior. Verde é bom; terracota pede atenção.','Lucro líquido = receita − repasse da Lohana − todas as despesas. Reserva e investimento são separados depois, a partir do lucro.','Toque ou passe o mouse sobre os gráficos para ver os valores exatos.'])+`
-  <div class="grid g4">
-    ${kpi({hero:1,title:'Receita projetada',value:brl0(M.pG),delta:delta(M.pG,PV&&PV.pG,pn),extra:splitBar(M.pJ,M.pL,1)})}
-    ${kpi({title:'Receita realizada',value:brl0(M.rG),delta:delta(M.rG,PV&&PV.rG,pn),extra:prog(pr,C.wine),sub:`<b>${pct(pr)}</b> do projetado · ainda na agenda: ${brl0(M.aindaG)}`})}
-    ${kpi({title:'Lucro líquido projetado',badge:pill(sm.t.split(':')[0],sm.c),value:brl0(M.lucro),accent:M.lucro<0?C.terra:C.sage,delta:delta(M.lucro,PV&&PV.lucro,pn),sub:`Após separar ${brl0(M.res+M.inv)} para reserva e investimento, ficam <b>${brl0(M.disp)}</b> disponíveis.`})}
-    ${kpi({title:'Saldo em caixa (fim do mês)',value:brl0(M.caixa),accent:M.caixa<0?C.terra:C.ink,delta:delta(M.caixa,PV&&PV.caixa,pn),sub:`Saldo bancário real até agora: <b>${brl0(M.banco)}</b>`})}
-  </div>
-  <div class="grid g3">
-    ${box('Receita mês a mês','Colunas: receita já realizada · Linha dourada: projetada (realizado + agenda) · Tracejado: meta',chart(el=>colsChart(el,{labels:Wm.map(m=>mesCurto(m.mes)),tipTitle:i=>cap(mesNome(Wm[i].mes)),
-      series:[{name:'Realizado',color:(v,i)=>Wm[i]&&Wm[i].mes===ST.mes?C.wine:C.wineM,legendColor:C.wine,values:Wm.map(m=>m.rG)}],
-      lines:[{name:'Projetado',color:C.gold,values:Wm.map(m=>m.pG)},{name:'Meta',color:C.ink,values:Wm.map(m=>m.meta||null),dash:'5 4',width:1.5,dots:false}]})),'span2')}
-    ${box('Próximas contas','Vencimentos pendentes, por data',vencList(upcoming(6)))}
-  </div>
-  <div class="grid g2">
-    ${box('Lucro líquido por mês','Verde = lucro · Terracota = prejuízo',chart(el=>colsChart(el,{labels:Wm.map(m=>mesCurto(m.mes)),tipTitle:i=>cap(mesNome(Wm[i].mes)),legend:false,
-      series:[{name:'Lucro líquido',color:v=>v>=0?C.sage:C.terra,values:Wm.map(m=>m.lucro)}]})))}
-    ${box('Maiores despesas do mês','Despesas operacionais por categoria (sem o repasse da Lohana)',chart(el=>hbar(el,catsOf(M.mes).slice(0,6),{legend:[{name:'Fixa',color:C.wine},{name:'Variável',color:C.gold}]})))}
-  </div>`;
-}
-
-function vSemanas(){
-  const M=curM(),ws=M.weeks,best=ws.reduce((a,b)=>b.pG>a.pG?b:a,ws[0]),neg=ws.filter(w=>w.disp<0);
-  const frase=`Em ${mesNome(M.mes)}, a <b>Semana ${best.s}</b> deve ser a mais forte, com ${brl0(best.pG)} de receita projetada. ${neg.length?`Atenção: ${neg.map(w=>'a Semana '+w.s).join(' e ')} ${neg.length>1?'fecham':'fecha'} no negativo por concentrar vencimentos; o caixa acumulado ${Math.min(...ws.map(w=>w.caixa))<0?'<b>não</b> cobre totalmente essa diferença':'cobre essa diferença'}.`:'Todas as semanas fecham com resultado positivo.'}`;
-  return insight(frase,neg.length?{c:C.amber,t:neg.length+' semana(s) no negativo'}:{c:C.sage,t:'Semanas no positivo'})+guide(['Semana 1: dias 1 a 7 · Semana 2: 8 a 14 · Semana 3: 15 a 21 · Semana 4: dia 22 ao fim do mês.','Nas colunas, a parte escura já entrou no caixa; a parte clara ainda está na agenda.','O gráfico de saldo mostra as semanas com mais contas a pagar (normalmente a 3 e a 4) e se o caixa acumulado suporta.'])+`
-  <div class="grid g4">${ws.map(w=>{const[t,c]=weekStatus(M.y,M.m,w.s);return `<div class="card"><div class="wkh"><b>Semana ${w.s}</b>${pill(t,c)}</div><div class="cs" style="margin-bottom:4px">${rangeTxt(M.y,M.m,w.s)}</div><div class="kv sm">${brl0(w.pG)}</div><div class="ks" style="margin-top:0">Realizado ${brl0(w.rG)} · Agenda ${brl0(w.aindaG)}</div>${w.meta?prog(w.pG/w.meta,w.pG>=w.meta?C.sage:C.gold)+`<div class="ks" style="margin-top:6px">${pct(w.pG/w.meta)} da meta de ${brl0(w.meta)}</div>`:''}<div class="ks">Resultado da semana: <b style="color:${w.disp<0?C.terra:C.sage}">${brl0(w.disp)}</b></div></div>`;}).join('')}</div>
-  <div class="grid g2">
-    ${box('Receita por semana','Escuro: já realizado · Claro: ainda na agenda · Tracejado: meta semanal',chart(el=>colsChart(el,{labels:ws.map(w=>'Semana '+w.s),
-      series:[{name:'Realizado',color:C.wine,values:ws.map(w=>w.rG)},{name:'Ainda agendado',color:C.goldL,values:ws.map(w=>w.aindaG)}],
-      lines:[{name:'Meta',color:C.ink,values:ws.map(w=>w.meta||null),dash:'5 4',width:1.5,dots:false}]})))}
-    ${box('Saldo semanal','Colunas: resultado de cada semana (após reservas) · Linha: saldo em caixa acumulado',chart(el=>colsChart(el,{labels:ws.map(w=>'Semana '+w.s),endLabel:true,
-      series:[{name:'Resultado da semana',color:v=>v>=0?C.sage:C.terra,legendColor:C.sage,values:ws.map(w=>w.disp)}],
-      lines:[{name:'Caixa acumulado',color:C.wine,values:ws.map(w=>w.caixa)}]})))}
-  </div>
-  ${box('Para onde vai o dinheiro do mês','Da receita projetada até o valor disponível, passo a passo',chart(el=>waterfall(el,waterSteps(M))))}`;
-}
-
-function vEquipe(){
-  const M=curM(),PV=prevM(),pn=PV?mesCurto(PV.mes):'',P=MODEL.P,tot=M.pJ+M.pL,shJ=tot?M.pJ/tot:0,Wm=win(5,2),ws=M.weeks;
-  const plab=MODEL.items.filter(x=>x.mes===M.mes&&x.cat==='Pró-labore').reduce((a,x)=>a+x.efet,0);
-  const fica=Math.round((1-P.com)*100);
-  const frase=`Em ${mesNome(M.mes)}, Janaine responde por <b>${pct(shJ)}</b> da receita projetada e Lohana por <b>${pct(1-shJ)}</b>. A produção da Lohana deve deixar <b>${brl0(M.lohLucro)}</b> para o studio depois do repasse de ${pct(P.com)}, que será pago em duas parcelas: ${brl0(M.q1)} no dia 15 e ${brl0(M.q2)} no dia 30.`;
-  return insight(frase)+guide(['Receita projetada de cada profissional = o que já foi realizado + o que está agendado.','Lucro trazido pela Lohana = o que ela fatura menos o repasse. Ainda não desconta aluguel, contas e outras despesas do studio.','O repasse é pago em duas parcelas: dia 15 (semanas 1 e 2) e dia 30 (semanas 3 e 4).'])+`
-  <div class="grid g4">
-    ${kpi({title:'Receita Janaine',value:brl0(M.pJ),delta:delta(M.pJ,PV&&PV.pJ,pn),extra:prog(M.pJ?M.rJ/M.pJ:0,C.wine),sub:`Realizado ${brl0(M.rJ)} · ${pct(shJ)} do total<br>Pró-labore do mês: <b>${brl0(plab)}</b>`})}
-    ${kpi({title:'Receita Lohana',value:brl0(M.pL),delta:delta(M.pL,PV&&PV.pL,pn),extra:prog(M.pL?M.rL/M.pL:0,C.gold),sub:`Realizado ${brl0(M.rL)} · ${pct(1-shJ)} do total`})}
-    ${kpi({hero:1,title:'Lucro trazido pela Lohana',value:brl0(M.lohLucro),delta:delta(M.lohLucro,PV&&PV.lohLucro,pn),sub:`A cada <b>R$ 100</b> que a Lohana fatura, <b>R$ ${fica}</b> ficam no studio.`})}
-    ${kpi({title:'Repasse da Lohana',value:brl0(M.rep),accent:C.terra,delta:delta(M.rep,PV&&PV.rep,pn,false),sub:`1ª quinzena (dia 15): <b>${brl0(M.q1)}</b><br>2ª quinzena (dia 30): <b>${brl0(M.q2)}</b>`})}
-  </div>
-  ${box('Participação na receita do mês','Receita projetada de cada profissional',splitBar(M.pJ,M.pL,0))}
-  <div class="grid g2" style="margin-top:16px">
-    ${box('Janaine × Lohana, mês a mês','Tons escuros: realizado · Tons claros: ainda na agenda',chart(el=>colsChart(el,{labels:Wm.map(m=>mesCurto(m.mes)),tipTitle:i=>cap(mesNome(Wm[i].mes)),
-      series:[{name:'Janaine realizado',stack:'J',color:C.wine,values:Wm.map(m=>m.rJ)},{name:'Janaine agenda',stack:'J',color:C.wineL,values:Wm.map(m=>m.aindaJ)},
-              {name:'Lohana realizado',stack:'L',color:C.gold,values:Wm.map(m=>m.rL)},{name:'Lohana agenda',stack:'L',color:C.goldL,values:Wm.map(m=>m.aindaL)}]})))}
-    ${box('Lucro trazido pela Lohana','Linha verde: o que fica no studio · Linha terracota: o repasse pago a ela',chart(el=>colsChart(el,{labels:Wm.map(m=>mesCurto(m.mes)),tipTitle:i=>cap(mesNome(Wm[i].mes)),endLabel:true,
-      lines:[{name:'Lucro para o studio',color:C.sage,fill:1,values:Wm.map(m=>m.lohLucro)},{name:'Repasse',color:C.terra,values:Wm.map(m=>m.rep)}]})))}
-  </div>
-  ${box('Semana a semana em '+mesNome(M.mes),'Receita projetada de cada profissional por semana',chart(el=>colsChart(el,{labels:ws.map(w=>'Semana '+w.s),
-    series:[{name:'Janaine',stack:'J',color:C.wine,values:ws.map(w=>w.pJ)},{name:'Lohana',stack:'L',color:C.gold,values:ws.map(w=>w.pL)}]})))}`;
-}
-
-function vDespesas(){
-  const M=curM(),PV=prevM(),pn=PV?mesCurto(PV.mes):'',Wm=win(5,2),ws=M.weeks;
-  const its=MODEL.items.filter(x=>x.mes===M.mes),tot=M.fix+M.vari,cats=catsOf(M.mes),teto=M.tf+M.tv;
-  const pagos=its.filter(x=>x.status==='Pago'),vP=pagos.reduce((a,x)=>a+x.real,0),vT=its.reduce((a,x)=>a+x.efet,0);
-  const frase=`As despesas operacionais de ${mesNome(M.mes)} somam <b>${brl0(tot)}</b>, sendo ${pct(tot?M.fix/tot:0)} fixas. ${cats[0]?`A maior categoria é <b>${esc(cats[0].label)}</b> (${brl0(cats[0].value)}). `:''}${pagos.length} de ${its.length} contas já foram pagas.${teto?` O limite planejado é ${brl0(teto)} e <b>${pct(tot/teto)}</b> dele já está comprometido.`:''}`;
-  return insight(frase,teto?(tot>teto?{c:C.terra,t:'Acima do limite'}:{c:C.sage,t:'Dentro do limite'}):null)+guide(['Fixas: contas que se repetem todo mês (aluguel, contador, internet, pró-labore). Variáveis: compras e gastos que mudam de mês para mês.','O repasse da Lohana fica na tela Equipe e não entra nas despesas operacionais.','Compras avulsas são lançadas na aba fVariaveis da planilha e aparecem aqui automaticamente.'])+`
-  <div class="grid g4">
-    ${kpi({hero:1,title:'Despesas operacionais',value:brl0(tot),delta:delta(tot,PV&&(PV.fix+PV.vari),pn,false),sub:teto?`Limite do mês: <b>${brl0(teto)}</b>`:'Defina tetos em fOrcamento_Metas para acompanhar o limite.',extra:teto?prog(tot/teto,tot>teto?'#FFB59A':'#E7CF9C'):''})}
-    ${kpi({title:'Despesas fixas',value:brl0(M.fix),accent:C.wine,delta:delta(M.fix,PV&&PV.fix,pn,false),sub:M.tf?`${pct(M.fix/M.tf)} do teto de ${brl0(M.tf)}`:''})}
-    ${kpi({title:'Despesas variáveis',value:brl0(M.vari),accent:C.gold,delta:delta(M.vari,PV&&PV.vari,pn,false),sub:M.tv?`${pct(M.vari/M.tv)} do teto de ${brl0(M.tv)}`:''})}
-    ${kpi({title:'Contas pagas',value:`${pagos.length} de ${its.length}`,extra:prog(its.length?pagos.length/its.length:0,C.sage),sub:`${brl0(vP)} pagos · ${brl0(Math.max(0,vT-vP))} a pagar (inclui repasse)`})}
-  </div>
-  <div class="grid g2">
-    ${box('Ranking por categoria','Da maior para a menor despesa do mês',chart(el=>hbar(el,cats,{legend:[{name:'Fixa',color:C.wine},{name:'Variável',color:C.gold}]})))}
-    ${box('Fixas × Variáveis','Composição das despesas operacionais do mês',chart(el=>donut(el,[{label:'Fixas',value:M.fix,color:C.wine},{label:'Variáveis',value:M.vari,color:C.gold}])))}
-  </div>
-  <div class="grid g2">
-    ${box('Despesas por semana','Fixas + variáveis · Tracejado: limite semanal planejado',chart(el=>colsChart(el,{labels:ws.map(w=>'Semana '+w.s),
-      series:[{name:'Fixas',color:C.wine,values:ws.map(w=>w.fix)},{name:'Variáveis',color:C.gold,values:ws.map(w=>w.vari)}],
-      lines:[{name:'Limite',color:C.terra,values:ws.map(w=>(w.tf+w.tv)||null),dash:'5 4',width:1.5,dots:false}]})))}
-    ${box('Despesas mês a mês','Comparativo dos últimos meses',chart(el=>colsChart(el,{labels:Wm.map(m=>mesCurto(m.mes)),tipTitle:i=>cap(mesNome(Wm[i].mes)),
-      series:[{name:'Fixas',color:C.wine,values:Wm.map(m=>m.fix)},{name:'Variáveis',color:C.gold,values:Wm.map(m=>m.vari)}]})))}
-  </div>
-  ${box('Lançamentos do mês','Contas fixas, repasses e compras avulsas',`<div class="scroll"><table class="tbl"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Origem</th><th>Status</th><th class="r">Valor</th></tr></thead><tbody>${its.map(x=>`<tr><td>${pad(x.d)}/${pad(x.m)}</td><td>${esc(x.forn)}</td><td>${esc(x.cat)}</td><td>${x.tipo}</td><td style="color:${C.mute}">${x.origem}</td><td>${statusPill(x.status)}</td><td class="r"><b>${brl(x.efet)}</b></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Sem lançamentos.</td></tr>'}</tbody></table></div>`)}`;
-}
-
-function vReservas(){
-  const M=curM(),P=MODEL.P,all=MODEL.months,fm=all.filter(m=>m.fix>0),avgFix=avg(fm.map(m=>m.fix)),meta=3*avgFix,seg=avgFix?M.resAcc/avgFix:0,Wm=win(11,2);
-  const sg=seg.toLocaleString('pt-BR',{maximumFractionDigits:1});
-  const frase=`Até ${mesNome(M.mes)}, a reserva de emergência deve acumular <b>${brl0(M.resAcc)}</b>, o suficiente para cobrir <b>${sg} ${seg>=1.95&&seg<2.05?'meses':seg<2?'mês':'meses'}</b> de despesas fixas. ${meta>M.resAcc?`Faltam ${brl0(meta-M.resAcc)} para a meta de 3 meses.`:'A meta de 3 meses de segurança foi atingida.'} Os investimentos somam <b>${brl0(M.invAcc)}</b>.`;
-  return insight(frase,seg>=3?{c:C.sage,t:'Meta de segurança atingida'}:seg>=1?{c:C.amber,t:'Reserva em construção'}:{c:C.terra,t:'Reserva baixa'})+guide([`Todo mês, ${pct(P.res)} da receita líquida vai para a Reserva de Emergência e ${pct(P.inv)} para Investimentos.`,'"Meses de segurança" = quantos meses de despesas fixas a reserva consegue pagar sozinha. A meta é 3 meses.','Os valores incluem o que ainda está agendado; confirme no extrato bancário antes de transferir.'])+`
-  <div class="grid g3">
-    ${kpi({title:'Reserva de emergência (acumulada)',value:brl0(M.resAcc),accent:C.sage,sub:`<b>+${brl0(M.res)}</b> neste mês (${pct(P.res)} da receita líquida)`})}
-    ${kpi({title:'Investimentos (acumulado)',value:brl0(M.invAcc),accent:C.gold,sub:`<b>+${brl0(M.inv)}</b> neste mês (${pct(P.inv)} da receita líquida)`})}
-    ${kpi({hero:1,title:'Meses de segurança',value:sg+(seg>=1.95&&seg<2.05||seg>=2?' meses':' mês'),extra:prog(seg/3,'#9FD0C1'),sub:`Meta: <b>${brl0(meta)}</b> (3 meses de despesas fixas de ~${brl0(avgFix)})`})}
-  </div>
-  <div class="grid g2">
-    ${box('Evolução acumulada','Quanto já foi separado em cada fundo · Tracejado: meta da reserva',chart(el=>colsChart(el,{labels:Wm.map(m=>mesCurto(m.mes)),tipTitle:i=>cap(mesNome(Wm[i].mes)),endLabel:true,
-      lines:[{name:'Reserva de emergência',color:C.sage,fill:1,values:Wm.map(m=>m.resAcc)},{name:'Investimentos',color:C.gold,fill:1,values:Wm.map(m=>m.invAcc)},{name:'Meta da reserva',color:C.ink,dash:'5 4',width:1.5,dots:false,endLabel:false,values:Wm.map(()=>meta||null)}]})))}
-    ${box('Aportes por mês','Valor separado em cada mês',chart(el=>colsChart(el,{labels:Wm.map(m=>mesCurto(m.mes)),tipTitle:i=>cap(mesNome(Wm[i].mes)),totals:Wm.length<=8,
-      series:[{name:'Reserva',stack:'R',color:C.sage,values:Wm.map(m=>m.res)},{name:'Investimento',stack:'I',color:C.gold,values:Wm.map(m=>m.inv)}]})))}
-  </div>`;
-}
-
-function vProjecoes(){
-  const M=curM(),all=MODEL.months,tm=todayMes(),i0=idx();
-  const done=all.filter(m=>m.mes<tm&&m.rG>0).slice(-3),estR=done.length?avg(done.map(m=>m.rG)):null,estL=done.length?avg(done.map(m=>m.lucro)):null;
-  const base=all.slice(Math.max(0,i0-5)),lastMes=all[all.length-1].mes,ext=estR!=null?[1,2,3].map(n=>nextMes(lastMes,n)):[];
-  const labels=[...base.map(m=>mesCurto(m.mes)),...ext.map(mesCurto)],nB=base.length;
-  const estVals=labels.map((_,i)=>i<nB?(base[i].mes>=tm?estR:null):estR);
-  const falta=M.meta-M.pG;
-  const frase=M.meta?`Com a agenda atual, ${mesNome(M.mes)} deve atingir <b>${pct(M.pG/M.meta)}</b> da meta de ${brl0(M.meta)}. ${falta>0?`Faltam <b>${brl0(falta)}</b> em novos agendamentos para bater a meta.`:`A meta já está garantida, com ${brl0(-falta)} de folga.`} ${estR!=null?`Pelo ritmo dos últimos ${done.length} meses encerrados, a receita mensal tende a ficar perto de <b>${brl0(estR)}</b>.`:''}`:`Defina as metas na aba fOrcamento_Metas para acompanhar o progresso. ${estR!=null?`Pelo ritmo recente, a receita mensal tende a ficar perto de <b>${brl0(estR)}</b>.`:''}`;
-  return insight(frase,M.meta?(falta<=0?{c:C.sage,t:'Meta garantida'}:M.pG/M.meta>=.8?{c:C.amber,t:'Perto da meta'}:{c:C.terra,t:'Abaixo da meta'}):null)+guide(['A linha dourada é a receita prevista com a agenda atual; ela sobe conforme novos agendamentos entram.','A linha verde tracejada é uma estimativa simples: a média dos últimos 3 meses encerrados.','A diferença entre a agenda e a meta mostra quanto ainda precisa ser vendido. Use para planejar promoções e campanhas.'])+`
-  <div class="grid g4">
-    ${kpi({title:'Meta do mês',value:M.meta?brl0(M.meta):'Não definida',small:!M.meta})}
-    ${kpi({hero:1,title:'Agenda × meta',value:M.meta?pct(M.pG/M.meta):'—',extra:M.meta?prog(M.pG/M.meta,'#E7CF9C'):'',sub:`Receita projetada: <b>${brl0(M.pG)}</b>`})}
-    ${kpi({title:falta>0||!M.meta?'Falta para a meta':'Folga sobre a meta',value:M.meta?brl0(Math.abs(falta)):'—',accent:falta>0?C.terra:C.sage,sub:M.meta&&falta>0?'Em novos agendamentos ainda neste mês':''})}
-    ${kpi({title:'Estimativa mensal',value:estR!=null?brl0(estR):'—',sub:estR!=null?`Média dos últimos ${done.length} meses encerrados · lucro médio de ${brl0(estL)}`:'Precisa de meses encerrados para estimar'})}
-  </div>
-  <div class="grid g2">
-    ${box('Receita: realizado, agenda e estimativa','Colunas: realizado · Dourado: agenda atual · Verde tracejado: estimativa pela média',chart(el=>colsChart(el,{labels,tipTitle:i=>labels[i],
-      series:[{name:'Realizado',color:C.wine,values:labels.map((_,i)=>i<nB?base[i].rG:null)}],
-      lines:[{name:'Projetado (agenda)',color:C.gold,values:labels.map((_,i)=>i<nB?base[i].pG:null)},{name:'Estimativa',color:C.sage,dash:'6 4',dots:false,values:estVals},{name:'Meta',color:C.ink,dash:'3 4',width:1.4,dots:false,values:labels.map((_,i)=>i<nB&&base[i].meta?base[i].meta:null)}]})))}
-    ${box('Lucro líquido projetado','Linha vinho: lucro com a agenda atual · Verde tracejado: lucro médio recente',chart(el=>colsChart(el,{labels,tipTitle:i=>labels[i],
-      lines:[{name:'Lucro projetado',color:C.wine,fill:1,values:labels.map((_,i)=>i<nB?base[i].lucro:null)},{name:'Lucro médio recente',color:C.sage,dash:'6 4',dots:false,values:labels.map((_,i)=>estL==null?null:(i<nB?(base[i].mes>=tm?estL:null):estL))}]})))}
-  </div>
-  ${box('Resumo por mês','Meta, agenda e resultado projetado',`<div class="scroll"><table class="tbl"><thead><tr><th>Mês</th><th>Situação</th><th class="r">Meta</th><th class="r">Realizado</th><th class="r">Projetado</th><th class="r">% da meta</th><th class="r">Lucro projetado</th></tr></thead><tbody>${all.map(m=>{const sit=m.mes<tm?['Encerrado',C.mute]:m.mes===tm?['Em andamento',C.gold]:['Futuro',C.wine2];return `<tr><td><b>${cap(mesNome(m.mes))}</b></td><td>${pill(sit[0],sit[1])}</td><td class="r">${m.meta?brl0(m.meta):'—'}</td><td class="r">${brl0(m.rG)}</td><td class="r">${brl0(m.pG)}</td><td class="r" style="color:${m.meta?(m.pG>=m.meta?C.sage:C.terra):C.mute}"><b>${m.meta?pct(m.pG/m.meta):'—'}</b></td><td class="r" style="background:${heat(m.lucro,Math.max(...all.map(x=>Math.abs(x.lucro))))}"><b>${brl0(m.lucro)}</b></td></tr>`;}).join('')}</tbody></table></div>`)}`;
-}
-
-function vDetalhe(){
-  const ws=ST.detAll?MODEL.weeks:curM().weeks,mx=Math.max(1,...ws.map(w=>Math.abs(w.lucro)));
-  return insight(`Tabela completa para conferência: cada linha é uma semana, com as mesmas contas da aba <b>vw_BI_Consolidado</b>.`)+`
-  <div class="toggle"><button class="${ST.detAll?'':'on'}" onclick="ST.detAll=false;render()">Mês selecionado</button><button class="${ST.detAll?'on':''}" onclick="ST.detAll=true;render()">Todos os meses</button></div>
-  <div class="card" style="padding:0"><div class="scroll" style="border:0;max-height:640px"><table class="tbl"><thead><tr><th>Mês</th><th>Semana</th><th class="r">Meta</th><th class="r">Realizado</th><th class="r">Agenda</th><th class="r">Projetado</th><th class="r">Repasse</th><th class="r">Desp. fixas</th><th class="r">Desp. variáveis</th><th class="r">Lucro líquido</th><th class="r">Reserva + Inv.</th><th class="r">Disponível</th><th class="r">Caixa</th><th class="r">Banco real</th></tr></thead><tbody>
-  ${ws.map(w=>`<tr><td>${mesCurto(w.mes)}</td><td>Semana ${w.s}</td><td class="r">${w.meta?brl0(w.meta):'—'}</td><td class="r">${brl0(w.rG)}</td><td class="r">${brl0(w.aindaG)}</td><td class="r"><b>${brl0(w.pG)}</b></td><td class="r">${brl0(w.rep)}</td><td class="r">${brl0(w.fix)}</td><td class="r">${brl0(w.vari)}</td><td class="r" style="background:${heat(w.lucro,mx)}"><b>${brl0(w.lucro)}</b></td><td class="r">${brl0(w.res+w.inv)}</td><td class="r" style="color:${w.disp<0?C.terra:C.ink}">${brl0(w.disp)}</td><td class="r"><b>${brl0(w.caixa)}</b></td><td class="r">${brl0(w.banco)}</td></tr>`).join('')}
-  </tbody></table></div></div>`;
-}
-
-/* ---------- render ---------- */
-function navHTML(side){return VIEWS.map(v=>`<a href="#${v.id}" class="${ST.view===v.id?'on':''}">${ICON[v.id]}${side?`<span><span class="t">${v.label}</span><span class="s">${v.sub}</span></span>`:`<span>${v.short}</span>`}</a>`).join('');}
+/* ---------- RENDER PRINCIPAL ONE-PAGE ---------- */
 function render(){
-  if(!VIEWS.some(v=>v.id===ST.view))ST.view='geral';
   if(!ST.mes||!MODEL.months.some(m=>m.mes===ST.mes))ST.mes=defaultMes();
-  document.getElementById('sideNav').innerHTML=navHTML(true);
-  document.getElementById('botNav').innerHTML=navHTML(false);
-  document.getElementById('srcSide').textContent=SOURCE;
-  document.getElementById('foot').textContent='JR Studio - Janaine Ramos · '+SOURCE;
-  const v=VIEWS.find(x=>x.id===ST.view),h=new Date().getHours();
-  document.getElementById('ttl').textContent=v.label;
-  document.getElementById('sub').textContent=`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}! ${v.sub} · ${ST.mes?cap(mesNome(ST.mes)):''}`;
   document.getElementById('selMes').innerHTML=MODEL.months.map(m=>`<option value="${m.mes}" ${m.mes===ST.mes?'selected':''}>${cap(mesNome(m.mes))}</option>`).join('');
   TIPS=[];CHARTS=[];
-  document.getElementById('view').innerHTML=ST.mes?v.fn():'<div class="card empty">Nenhum dado encontrado na planilha.</div>';
+  const M=curM();
+  if(!M){document.getElementById('app').innerHTML='<div class="card empty">Nenhum dado encontrado na planilha.</div>';return;}
+
+  const PV=prevM(),pn=PV?mesCurto(PV.mes):'',P=MODEL.P,Wm=win(5,2),ws=M.weeks;
+  const sm=semaf(M.lucro,M.pG),pr=M.pG?M.rG/M.pG:0,totDesp=M.fix+M.vari;
+  const totEq=(M.pJ+M.pL)||1,shJ=M.pJ/totEq,fica=Math.round((1-P.com)*100);
+  const plab=MODEL.items.filter(x=>x.mes===M.mes&&x.cat==='Pró-labore').reduce((a,x)=>a+x.efet,0);
+  const avgFix=avg(MODEL.months.filter(m=>m.fix>0).map(m=>m.fix)),metaRes=3*avgFix,seg=avgFix?M.resAcc/avgFix:0;
+  const segTxt=seg.toLocaleString('pt-BR',{maximumFractionDigits:1});
+
+  // Categorias do mês
+  const cmap={};
+  MODEL.items.filter(x=>x.mes===M.mes&&x.cat!=='Repasse Profissional').forEach(x=>{const o=cmap[x.cat]||(cmap[x.cat]={v:0,f:0});o.v+=x.efet;if(x.tipo==='Fixo')o.f+=x.efet;});
+  const cats=Object.entries(cmap).map(([k,o])=>({label:k,value:o.v,color:o.f>=o.v/2?C.wine:C.gold,tipo:o.f>=o.v/2?'Despesa fixa':'Despesa variável'})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
+
+  // Lançamentos filtrados
+  const allTx=MODEL.items.filter(x=>x.mes===M.mes&&x.efet>0);
+  const txList=allTx.filter(x=>ST.txFilter==='todos'?true:ST.txFilter==='pagar'?x.status!=='Pago':ST.txFilter==='pago'?x.status==='Pago':x.origem==='Compra avulsa');
+  const pagosN=allTx.filter(x=>x.status==='Pago').length;
+
+  // Cascata simplificada (7 passos diretos)
+  const wSteps=[
+    {label:'Receita',value:M.pG,type:'t',color:C.wine,help:'Realizado + agenda'},
+    {label:'Lohana',value:-M.rep,type:'d',color:C.terraL,help:pct(P.com)+' da produção dela'},
+    {label:'Fixas',value:-M.fix,type:'d',color:C.terra,help:'Inclui pró-labore'},
+    {label:'Variáveis',value:-M.vari,type:'d',color:C.terra,help:'Compras e gastos avulsos'},
+    {label:'Lucro',value:M.lucro,type:'t',color:M.lucro>=0?C.sage:C.terra,help:'Resultado operacional'},
+    {label:'Reservas',value:-(M.res+M.inv),type:'d',color:C.gold,help:`${pct(P.res)} emergência + ${pct(P.inv)} invest.`},
+    {label:'Disponível',value:M.disp,type:'t',color:M.disp>=0?C.sage:C.terra,help:'Livre para caixa ou retirada'}
+  ];
+
+  // Segment bar do lucro (Receita = Repasse + Despesas + Lucro)
+  const base=Math.max(M.pG,1),pRep=M.rep/base*100,pDesp=totDesp/base*100,pLuc=Math.max(0,M.lucro)/base*100;
+  const h=new Date().getHours(),saud=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  const frase=`${cap(mesNome(M.mes))} deve fechar com <b>${brl0(M.pG)}</b> de receita e <b>${brl0(M.lucro)}</b> de lucro líquido${PV&&Math.abs(PV.lucro)>=1?` (${M.lucro>=PV.lucro?'acima':'abaixo'} de ${MESES[PV.m-1]})`:''}. Até agora, <b>${pct(pr)}</b> já foi realizado e o caixa deve encerrar o mês em <b>${brl0(M.caixa)}</b>.`;
+
+  document.getElementById('app').innerHTML=`
+  <div id="resumo" class="sec" style="margin-top:0">
+    <div class="hero-head">
+      <div><h1>${saud}, Janaine</h1><p>Visão geral de <b>${cap(mesNome(M.mes))}</b> — tudo o que importa em uma única página.</p></div>
+      <div class="src-badge ${IS_DEMO?'demo':''}"><i></i>${esc(SOURCE)}</div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-ic">${IC.spark}</div>
+      <p>${frase}</p>
+      ${pill(sm.t,sm.c)}
+    </div>
+
+    <div class="bento-top">
+      <!-- Card Principal (Estilo Raxon Total Balance) -->
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="ch"><div class="k-label"><span class="k-ic">${IC.wallet}</span>Receita projetada</div>${delta(M.pG,PV&&PV.pG,pn)}</div>
+          <div class="k-num">${brlFancy(M.pG)}</div>
+          <div class="csub" style="margin-bottom:8px">Realizado <b>${brl0(M.rG)}</b> (${pct(pr)}) · Ainda na agenda <b>${brl0(M.aindaG)}</b></div>
+          <div class="prog"><span style="width:${Math.min(100,pr*100)}%;background:linear-gradient(90deg,${C.wine},${C.gold})"></span></div>
+        </div>
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
+          <div style="font-size:12px;color:var(--mute);margin-bottom:6px">Divisão da receita projetada</div>
+          <div class="segbar" style="margin-top:0"><span style="width:${shJ*100}%;background:${C.wine}"></span><span style="width:${(1-shJ)*100}%;background:${C.gold}"></span></div>
+          <div class="segleg"><span><i style="background:${C.wine}"></i>Janaine <b>${brl0(M.pJ)}</b> (${pct(shJ)})</span><span><i style="background:${C.gold}"></i>Lohana <b>${brl0(M.pL)}</b> (${pct(1-shJ)})</span></div>
+        </div>
+      </div>
+
+      <!-- Grid 2x2 de KPIs -->
+      <div class="bento-r">
+        <div class="card">
+          <div class="ch"><div class="k-label"><span class="k-ic">${IC.up}</span>Receita realizada</div>${sparkline(Wm.map(x=>x.rG),C.wine)}</div>
+          <div class="k-num md">${brlFancy(M.rG)}</div>
+          ${delta(M.rG,PV&&PV.rG,pn)}
+          <div class="k-foot">Já entrou no caixa neste mês</div>
+        </div>
+
+        <div class="card">
+          <div class="ch"><div class="k-label"><span class="k-ic">${IC.down}</span>Despesas do mês</div>${sparkline(Wm.map(x=>x.fix+x.vari),C.terra)}</div>
+          <div class="k-num md">${brlFancy(totDesp)}</div>
+          ${delta(totDesp,PV&&(PV.fix+PV.vari),pn,false)}
+          <div class="k-foot">Fixas <b>${brl0(M.fix)}</b> · Variáveis <b>${brl0(M.vari)}</b></div>
+        </div>
+
+        <div class="card">
+          <div class="ch"><div class="k-label"><span class="k-ic">${IC.bag}</span>Lucro líquido</div>${delta(M.lucro,PV&&PV.lucro,pn)}</div>
+          <div class="k-num md" style="color:${M.lucro<0?C.terra:C.sage}">${brlFancy(M.lucro)}</div>
+          <div class="segbar"><span style="width:${pRep}%;background:${C.gold}"></span><span style="width:${pDesp}%;background:${C.terra}"></span><span style="width:${pLuc}%;background:${C.sage}"></span></div>
+          <div class="segleg"><span><i style="background:${C.gold}"></i>Lohana</span><span><i style="background:${C.terra}"></i>Despesas</span><span><i style="background:${C.sage}"></i>Lucro</span></div>
+          <div class="k-foot">Disponível após reservas: <b>${brl0(M.disp)}</b></div>
+        </div>
+
+        <div class="card wine">
+          <div class="ch"><div class="k-label"><span class="k-ic">${IC.bank}</span>Saldo em caixa</div>${delta(M.caixa,PV&&PV.caixa,pn)}</div>
+          <div class="k-num md">${brlFancy(M.caixa)}</div>
+          <div class="k-foot">Saldo bancário real hoje: <b>${brl0(M.banco)}</b><br>Projeção para o fim de ${MESES[M.m-1]}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 2: MÊS A MÊS + SEMANAS -->
+  <section id="fluxo" class="sec">
+    <div class="sec-h"><h2>Evolução mensal & ritmo das semanas</h2><span>Clique em qualquer mês no gráfico para navegar</span></div>
+    <div class="g6040">
+      <div class="card">
+        <div class="ch"><h3>Receita mês a mês</h3></div>
+        <div class="csub">Compare a receita projetada e o já realizado ao longo dos meses</div>
+        ${chart(el=>raxonBars(el,Wm))}
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Fluxo de caixa nas 4 semanas</h3></div>
+        <div class="csub">Mostra o impacto dos vencimentos nas semanas 3 e 4</div>
+        ${chart(el=>veloFlow(el,ws))}
+      </div>
+    </div>
+    <div class="g4" style="margin-top:14px">
+      ${ws.map(w=>`<div class="wk-card ${w.disp<0?'':'now'}">
+        <div class="wk-t"><b>Semana ${w.s}</b><span>${rangeTxt(M.y,M.m,w.s)}</span></div>
+        <div class="wk-v">${brl0(w.pG)}</div>
+        <div class="wk-s">Realizado ${brl0(w.rG)} · Agenda ${brl0(w.aindaG)}</div>
+        <div class="wk-s" style="margin-top:4px">Saldo da semana: <b style="color:${w.disp<0?C.terra:C.sage}">${brl0(w.disp)}</b></div>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <!-- BLOCO 3: EQUIPE + RESERVAS & METAS (DARK CARD) -->
+  <section id="equipe" class="sec">
+    <div class="sec-h"><h2>Equipe, repasses & reservas</h2><span>Produção de Janaine × Lohana e progresso dos seus fundos</span></div>
+    <div class="g5545">
+      <div class="card">
+        <div class="ch"><h3>Janaine × Lohana em ${cap(mesNome(M.mes))}</h3></div>
+        <div class="csub">A cada <b>R$ 100</b> que a Lohana fatura, <b>R$ ${fica}</b> ficam no studio e R$ ${100-fica} vão para o repasse.</div>
+        <div class="team-box">
+          <div class="team-mini">
+            <div class="lbl"><span>Janaine</span><b>${pct(shJ)}</b></div>
+            <div class="val" style="color:${C.wine}">${brl0(M.pJ)}</div>
+            <div class="sub">Realizado: <b>${brl0(M.rJ)}</b><br>Pró-labore do mês: <b>${brl0(plab)}</b></div>
+          </div>
+          <div class="team-mini">
+            <div class="lbl"><span>Lohana</span><b>${pct(1-shJ)}</b></div>
+            <div class="val" style="color:${C.gold}">${brl0(M.pL)}</div>
+            <div class="sub">Realizado: <b>${brl0(M.rL)}</b><br>Traz de lucro ao studio: <b style="color:${C.sage}">${brl0(M.lohLucro)}</b></div>
+          </div>
+        </div>
+        <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:#FAF7F5;border:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px">
+          <span>Repasse Lohana (${pct(P.com)}): <b style="color:${C.terra}">${brl0(M.rep)}</b></span>
+          <span>Dia 15 (1ª quinz.): <b>${brl0(M.q1)}</b> · Dia 30 (2ª quinz.): <b>${brl0(M.q2)}</b></span>
+        </div>
+      </div>
+
+      <!-- Dark Card estilo Raxon (My Savings Goals) -->
+      <div class="card dark">
+        <div class="ch"><h3>Reservas & Metas</h3><span style="font-size:12px;color:var(--gold2);font-weight:600">${segTxt} meses de segurança</span></div>
+        <div class="csub">Progresso acumulado da sua reserva, investimentos e meta do mês</div>
+
+        <div class="goal-row">
+          <div class="goal-t">Reserva de Emergência</div>
+          <div class="goal-pct">${metaRes?pct(M.resAcc/metaRes):'—'}</div>
+          <div class="goal-bar"><span style="width:${Math.min(100,metaRes?M.resAcc/metaRes*100:0)}%;background:${C.sage}"></span></div>
+          <div class="goal-sub"><span>Acumulado: <b style="color:#fff">${brl0(M.resAcc)}</b> (+${brl0(M.res)} no mês)</span><span>Meta 3m: ${brl0(metaRes)}</span></div>
+        </div>
+
+        <div class="goal-row">
+          <div class="goal-t">Fundo de Investimentos</div>
+          <div class="goal-pct" style="color:${C.gold2}">+${brl0(M.inv)}</div>
+          <div class="goal-bar"><span style="width:${Math.min(100,metaRes?M.invAcc/(metaRes/2)*100:60)}%;background:${C.gold}"></span></div>
+          <div class="goal-sub"><span>Acumulado: <b style="color:#fff">${brl0(M.invAcc)}</b></span><span>${pct(P.inv)} da receita líquida</span></div>
+        </div>
+
+        <div class="goal-row">
+          <div class="goal-t">Meta de Faturamento (${MES_AB[M.m-1]})</div>
+          <div class="goal-pct">${M.meta?pct(M.pG/M.meta):'—'}</div>
+          <div class="goal-bar"><span style="width:${Math.min(100,M.meta?M.pG/M.meta*100:0)}%;background:linear-gradient(90deg,${C.gold},${C.gold2})"></span></div>
+          <div class="goal-sub"><span>Projetado: <b style="color:#fff">${brl0(M.pG)}</b></span><span>${M.meta?`Meta: ${brl0(M.meta)}`:'Defina em fOrcamento_Metas'}</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCO 4: PARA ONDE VAI O DINHEIRO & DESPESAS -->
+  <section id="despesas" class="sec">
+    <div class="sec-h"><h2>Para onde vai o dinheiro & categorias de gasto</h2><span>Resumo visual das saídas do mês</span></div>
+    <div class="g5545">
+      <div class="card">
+        <div class="ch"><h3>Caminho do dinheiro no mês</h3></div>
+        <div class="csub">Da receita projetada até o valor disponível, descontando cada etapa</div>
+        ${chart(el=>waterfall(el,wSteps))}
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Onde o studio mais gasta</h3></div>
+        <div class="csub">Despesas operacionais por categoria (sem o repasse da Lohana)</div>
+        ${chart(el=>hbar(el,cats))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCO 5: CONTAS & CONFERÊNCIA -->
+  <section id="contas" class="sec">
+    <div class="sec-h">
+      <h2>Contas e lançamentos de ${MESES[M.m-1]}</h2>
+      <div class="fchips">
+        ${[['todos',`Todos (${allTx.length})`],['pagar',`A Pagar (${allTx.length-pagosN})`],['pago',`Pagos (${pagosN})`],['avulsa','Compras avulsas']].map(([k,l])=>`<button class="${ST.txFilter===k?'on':''}" onclick="ST.txFilter='${k}';render()">${l}</button>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="tx-list">
+        ${txList.length?txList.map(x=>`<div class="tx">
+          <div class="tx-dt"><b>${pad(x.d)}</b><small>${MES_AB[x.m-1]}</small></div>
+          <div class="tx-mid"><b>${esc(x.forn)}</b><span>${esc(x.cat)} · ${x.tipo} · ${x.origem}</span></div>
+          <div class="tx-r"><b>${brl(x.efet)}</b>${statusPill(x.status)}</div>
+        </div>`).join(''):'<div class="empty">Nenhum lançamento neste filtro.</div>'}
+      </div>
+    </div>
+
+    <details class="audit">
+      <summary>Ver tabela semanal completa (conferência BI)</summary>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Semana</th><th class="r">Meta</th><th class="r">Realizado</th><th class="r">Agenda</th><th class="r">Projetado</th><th class="r">Lohana</th><th class="r">Fixas</th><th class="r">Variáveis</th><th class="r">Lucro</th><th class="r">Disponível</th><th class="r">Caixa</th><th class="r">Banco real</th></tr></thead><tbody>
+        ${ws.map(w=>`<tr><td><b>Semana ${w.s}</b> (${rangeTxt(M.y,M.m,w.s)})</td><td class="r">${w.meta?brl0(w.meta):'—'}</td><td class="r">${brl0(w.rG)}</td><td class="r">${brl0(w.aindaG)}</td><td class="r"><b>${brl0(w.pG)}</b></td><td class="r">${brl0(w.rep)}</td><td class="r">${brl0(w.fix)}</td><td class="r">${brl0(w.vari)}</td><td class="r" style="background:${heat(w.lucro,Math.max(...ws.map(x=>Math.abs(x.lucro))))}"><b>${brl0(w.lucro)}</b></td><td class="r" style="color:${w.disp<0?C.terra:C.ink}">${brl0(w.disp)}</td><td class="r"><b>${brl0(w.caixa)}</b></td><td class="r">${brl0(w.banco)}</td></tr>`).join('')}
+      </tbody></table></div>
+    </details>
+  </section>
+
+  <footer class="foot">JR Esmalteria · Janaine Ramos · Painel One-Page · ${esc(SOURCE)}</footer>`;
+
   CHARTS.forEach(f=>f());
 }
-function redrawCharts(){TIPS=TIPS.slice(0,0);const keep=CHARTS;keep.forEach(f=>f());}
-window.addEventListener('hashchange',()=>{ST.view=location.hash.slice(1);render();window.scrollTo(0,0);});
-let rzT,lastW=window.innerWidth;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(Math.abs(window.innerWidth-lastW)>8){lastW=window.innerWidth;render();}},160);});
 
-/* tooltip */
+/* Scrollspy para destacar a seção atual no topo */
+function updateSpy(){
+  const secs=['resumo','fluxo','equipe','despesas','contas'];
+  let active='resumo';
+  for(const id of secs){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=130)active=id;}
+  document.querySelectorAll('#navPills a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+active));
+}
+window.addEventListener('scroll',()=>{tip.style.opacity=0;updateSpy();},{passive:true});
+
+let rzT,lastW=window.innerWidth;
+window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(Math.abs(window.innerWidth-lastW)>8){lastW=window.innerWidth;render();}},160);});
+
+/* Tooltip */
 const tip=document.getElementById('tip');
-function showTip(t,x,y){if(!t){tip.style.opacity=0;return;}tip.innerHTML=TIPS[+t.dataset.t]||'';tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(x+14,innerWidth-w-8))+'px';tip.style.top=(y+h+20>innerHeight?y-h-12:y+14)+'px';}
+function showTip(t,x,y){if(!t){tip.style.opacity=0;return;}tip.innerHTML=TIPS[+t.dataset.t]||'';tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+'px';tip.style.top=(y+h+20>innerHeight?y-h-12:y+14)+'px';}
 document.addEventListener('mousemove',e=>showTip(e.target.closest&&e.target.closest('[data-t]'),e.clientX,e.clientY));
 document.addEventListener('touchstart',e=>{const t=e.touches[0];showTip(e.target.closest&&e.target.closest('[data-t]'),t.clientX,t.clientY);},{passive:true});
-document.addEventListener('scroll',()=>{tip.style.opacity=0;},{passive:true});
 
+/* Conexão automática com Google Planilhas via Apps Script (JSONP, sem CORS) */
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbzl-Bs4aklh6y-vRqpCW8wcQfWA0JHiHAMW9_fjLg6nC30i_Dqifu9b7TZ_lO-fc11-MA/exec';
 
-/* carregar planilha do Google Sheets sem bloqueio de CORS local */
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzl-Bs4aklh6y-vRqpCW8wcQfWA0JHiHAMW9_fjLg6nC30i_Dqifu9b7TZ_lO-fc11-MA/exec';
+function setSyncing(on){const b=document.getElementById('btnSync');if(b)b.classList.toggle('loading',on);}
 
-function receberPlanilha(json) {
-  try {
-    const workbook = XLSX.read(json.data, { type: 'base64' });
-    MODEL = build(readBook(workbook));
-    SOURCE = 'Google Planilhas · atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    ST.mes = null;
+function receberPlanilha(json){
+  setSyncing(false);
+  try{
+    if(typeof XLSX==='undefined')throw new Error('Biblioteca Excel não carregou.');
+    const workbook=XLSX.read(json.data,{type:'base64'});
+    MODEL=build(readBook(workbook));
+    IS_DEMO=false;
+    SOURCE='Google Planilhas · atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    ST.mes=null;
     render();
-  } catch (err) {
+  }catch(err){
     console.error(err);
-    SOURCE = 'Erro ao ler abas da planilha (exibindo demonstração).';
+    IS_DEMO=true;
+    SOURCE='Erro ao ler abas (exibindo demonstração)';
     render();
-    alert('Erro ao processar planilha: ' + err.message);
+    alert('Erro ao processar planilha: '+err.message);
   }
 }
 
-function carregarPlanilhaOnline() {
-  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLE_AQUI')) {
-    render();
-    return;
-  }
-
-  SOURCE = 'Sincronizando com Google Planilhas...';
+function carregarPlanilhaOnline(){
+  if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.includes('COLE_AQUI')){render();return;}
+  setSyncing(true);
+  SOURCE='Sincronizando com Google Planilhas...';
   render();
-
-  const script = document.createElement('script');
-  script.src = APPS_SCRIPT_URL + '?callback=receberPlanilha&t=' + Date.now();
-  script.onerror = () => {
-    SOURCE = 'Falha na conexão (exibindo demonstração).';
+  const prev=document.getElementById('gs-jsonp');
+  if(prev)prev.remove();
+  const script=document.createElement('script');
+  script.id='gs-jsonp';
+  script.src=APPS_SCRIPT_URL+'?callback=receberPlanilha&t='+Date.now();
+  script.onerror=()=>{
+    setSyncing(false);
+    IS_DEMO=true;
+    SOURCE='Falha na conexão (exibindo demonstração)';
     render();
     alert('Não foi possível conectar ao Google Apps Script. Verifique a implantação.');
   };
